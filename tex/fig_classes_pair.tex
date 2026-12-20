@@ -1,0 +1,33 @@
+%
+%
+%
+%
+%
+%
+\begin{tikzpicture}[scale=0.8, every node/.style={font=\footnotesize, align=center}]
+  \fill[pattern=north east lines, pattern color=black!35] (0,0) rectangle (7.2,5.45);
+  \draw[thick] (0,0) rectangle (7.2,5.45);
+  \node[fill=white, inner sep=1.5pt] at (3.6,5.05) {$|a_k|=|a_{n-k}|$ for all $k$};
+  \draw[thick] (2.75,2.6) ellipse (2.45 and 1.75);
+  \draw[thick, dashed] (5.0,2.65) ellipse (1.8 and 1.35);
+  \draw[thick] (2.65,2.05) ellipse (1.95 and 0.85);
+  \node[fill=white, inner sep=1.2pt] at (2.2,3.55) {self-inversive};
+  \node[fill=white, inner sep=1.2pt] at (5.95,2.8) {$a_{n-k}$\\ $=\pm a_k$};
+  \node[fill=white, inner sep=1.2pt] at (2.45,2.05) {all zeros on $|z|=1$:\\ $M\ge2A$ known};
+  \node[fill=white, inner sep=1.5pt] at (3.6,0.35) {?};
+  \node at (3.6,-0.4) {\small known before this paper};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.8, every node/.style={font=\footnotesize, align=center}]
+  \fill[green!15] (0,0) rectangle (7.2,5.45);
+  \draw[thick] (0,0) rectangle (7.2,5.45);
+  \node[fill=white, inner sep=1.5pt] at (3.6,5.05) {$|a_k|=|a_{n-k}|$ for all $k$};
+  \draw[thick] (2.75,2.6) ellipse (2.45 and 1.75);
+  \draw[thick, fill=green!55!black!35] (2.65,2.05) ellipse (1.95 and 0.85);
+  \draw[thick, dashed] (5.0,2.65) ellipse (1.8 and 1.35);
+  \node[fill=white, inner sep=1.2pt] at (2.2,3.55) {self-inversive};
+  \node[fill=white, inner sep=1.2pt] at (5.95,2.8) {$a_{n-k}$\\ $=\pm a_k$};
+  \node[fill=white, inner sep=1.2pt] at (2.45,2.05) {largest disc:\\ radius $M/2$};
+  \node[fill=white, inner sep=1.5pt] at (3.6,0.35) {a disc of radius $A$ in $P(\D)$};
+  \node at (3.6,-0.4) {\small this paper};
+\end{tikzpicture}

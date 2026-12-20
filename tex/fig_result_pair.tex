@@ -1,0 +1,43 @@
+%
+%
+%
+%
+%
+\newcommand{\figonecurve}{plot[domain=-90:90, samples=181, variable=\t]
+  ({(5+2*cos(\t)+2*cos(2*\t))*cos(2*\t)},{(5+2*cos(\t)+2*cos(2*\t))*sin(2*\t)}) -- cycle}
+\newcommand{\figoneunitdisc}{%
+  \draw[thick, fill=black!12] (-6.6,-4.2) circle (1);
+  \node[align=center] at (-6.6,-4.2) {$\D$};
+  \draw[->, thick] (-5.35,-4.2) -- node[above, inner sep=2pt] {$P$} (-3.0,-4.2);
+  \node[anchor=east, inner sep=1pt] at (-2.4,5.2) {$P(\D)$};}
+\newcommand{\figonebar}[3]{% #1 = fill of the radius-A cell, #2 = its word, #3 = label style
+  \filldraw[#1, draw=black] (-3,-11.2) rectangle (6,-7.8);
+  \node[align=center, #3] at (1.5,-9.5) {radius $A$\\#2};
+  \filldraw[fill=red!50, draw=black] (6,-11.2) rectangle (16,-7.8);
+  \node[align=center] at (11,-9.5) {radius $qA$, $q>1$\\false};}
+\begin{tikzpicture}[scale=0.3, every node/.style={font=\footnotesize, align=left}]
+  \node[anchor=base, align=center] at (5.5,7.9) {\small known before this work};
+  \figoneunitdisc
+  \fill[black!12] (2,0) circle (5);
+  \fill[pattern=north east lines, pattern color=black!45] (2,0) circle (5);
+  \draw[dashed] (2,0) circle (5);
+  \draw[thick] \figonecurve;
+  \node[fill=white, inner sep=2pt, font=\Large] at (2,0) {?};
+  \node[anchor=west, text width=2.75cm] at (9.5,0) {Is a disc of radius $A$ always inside?\\[3pt] Open since 1974 when zeros lie off the unit circle, as here.};
+  \figonebar{fill=black!12, postaction={pattern=north east lines, pattern color=black!45}}{unknown}{fill=white, inner sep=1pt}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.3, every node/.style={font=\footnotesize, align=left}]
+  \node[anchor=base, align=center] at (5.5,7.9) {\small this work};
+  \figoneunitdisc
+  \fill[green!55!black!45] (2,0) circle (5);
+  \draw (2,0) circle (5);
+  \draw[thick] \figonecurve;
+  \fill (2,0) circle (5pt);
+  \node[align=center] at (2,2.3) {disc of\\ radius $A$};
+  \draw[thick] (2,0) -- node[below, inner sep=2pt] {$A=5$} (7,0);
+  \node[anchor=west, text width=2.75cm] at (9.5,0) {Yes. Theorem~\ref{thm:main}: a disc of radius $A$ for every non-constant $P$ with $|a_k|=|a_{n-k}|$.};
+  \figonebar{fill=green!55!black!45}{proved}{}
+\end{tikzpicture}
+\par\smallskip
+{\footnotesize $P(z)=1+z+5z^2+z^3+z^4$, with largest coefficient $A=5$\par}
