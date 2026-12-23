@@ -8,11 +8,11 @@
 **Preprint (Zenodo, all versions):** https://doi.org/10.5281/zenodo.23908506  
 **Preprint (Hexagon):** https://hexagonmath.org/2611.00154
 
-- **Expanded edition (its results lie outside the Lean files):** [Hexagon](https://hexagonmath.org/2611.00519) · [Zenodo](https://doi.org/10.5281/zenodo.23908407)
+- **Expanded edition (`v4`, 11 pages):** [Zenodo (`v4`)](https://doi.org/10.5281/zenodo.25570598) · [Zenodo (all versions)](https://doi.org/10.5281/zenodo.23908407) · [Hexagon](https://hexagonmath.org/2611.00519) · [Permanent record](https://mathpreprints.org/KHXPQ.PVMPJ)
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_sheil-small-1974-covering/tree/v3.20/lean (checked with `lake comparator` using `nanoda` 0.4.32). 47 of 55 checked statements are proved unconditionally (Lemmas 2.1, 2.2, and 3.2, Theorem 3.1, Proposition 3.3, Examples 5.1 and 5.2, Remark 4.2, in part as implications from the bound for k ≠ n/2, Figure 2, the note after Theorem 3.4, the steps in the proof of Theorem 4.1 that do not use Theorem 3.4, and single claims of the introduction, with one example no longer printed), and 8 (Theorem 4.1 and its cases for self-inversive polynomials and for zeros symmetric under taking reciprocals, Corollary 3.5, the polynomial of Figure 1, and Theorem 3.4, which only restates the axiom) are proved using 1 explicitly declared cited axiom (the bound of O'Hara, Rodriguez, Saff, Sheil-Small, and Kristiansen in Theorem 3.4, not formalized in Lean).
+Lean 4 source: https://github.com/david44hello/paper_sheil-small-1974-covering/tree/v3.20/lean (checked with `lake comparator` using `nanoda` 0.4.32). 47 of 55 checked statements are proved unconditionally (Lemmas 2.1, 2.2, and 3.2, Theorem 3.1, Proposition 3.3, Examples 5.1 and 5.2, Remark 4.2 in part as implications from the bound for k ≠ n/2, Figure 2, the note after Theorem 3.4, the steps in the proof of Theorem 4.1 that do not use Theorem 3.4, and single claims of the introduction, with one example no longer printed), and 8 (Theorem 4.1 and its cases for self-inversive polynomials and for zeros symmetric under taking reciprocals, Corollary 3.5, the polynomial of Figure 1, and Theorem 3.4 which only restates the axiom) are proved using 1 explicitly declared cited axiom (the bound of O'Hara, Rodriguez, Saff, Sheil-Small, and Kristiansen in Theorem 3.4, not formalized in Lean). All expanded-edition additions beyond Sections 2–5 (the ray description of the image of a self-inversive polynomial, the two additional examples, and the trigonometric form of the middle case) are not formalized as stated.
 
 The files in [`lean/`](lean/) on `main` have the same code as at tag `v3.20`; only the license header is new.
 
@@ -20,6 +20,7 @@ The files in [`lean/`](lean/) on `main` have the same code as at tag `v3.20`; on
 
 - `paper/` — PDF of the short edition (`v5`, 9 pages).
 - `tex/` — LaTeX source and figure files of the short edition (`v5`).
+- `paper/Goel_Sheil-Small_covering_problem_expanded_v4.pdf` and `tex_expanded/` — PDF and LaTeX source of the expanded edition (`v4`, 11 pages).
 - `lean/` — Lean 4 proof of the short paper's results and verification scripts.
 
 ## Building the PDF

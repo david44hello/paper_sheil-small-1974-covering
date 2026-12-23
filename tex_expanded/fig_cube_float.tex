@@ -1,0 +1,24 @@
+%
+%
+%
+%
+%
+%
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[scale=0.42]
+\fill[gray!30] (2,0) circle (3);
+\draw (2,0) circle (3);
+\draw[dashed] (4,0) circle (4);
+\draw[->,gray] (-2.6,0)--(8.9,0); \draw[->,gray] (0,-5.6)--(0,5.9);
+\draw[thick,domain=-180:180,samples=241,smooth,variable=\t] plot ({8*cos(\t/2)^3*cos(1.5*\t)},{8*cos(\t/2)^3*sin(1.5*\t)});
+\draw[fill=white] (0,0) circle (3.2pt); \node[anchor=north west, inner sep=1pt] at (0.15,-0.2) {$0$};
+\fill (2,0) circle (2pt) node[below, inner sep=2pt] {$2$};
+\fill (4,0) circle (2pt) node[below, inner sep=2pt] {$4$};
+\fill (8,0) circle (2pt) node[below right, inner sep=1pt] {$8$};
+\end{tikzpicture}
+\caption{Example~\ref{ex:cube}, $P(z)=(1+z)^3$. The solid curve is the image $P(e^{it})$, $0\le t\le2\pi$, of the unit
+circle. The grey disc is $D(2,3)$, the disc of \eqref{eq:punctured} for this $P$, and the open dot is $w_*=0$, which $P$
+omits although it lies in $D(2,3)$. The dashed disc is $D(4,4)$, given by Theorem~\ref{thm:circle}.}
+\label{fig:cube}
+\end{figure}
