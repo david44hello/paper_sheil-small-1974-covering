@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Sheil.Paper.thm_3_1",
+    "Sheil.Paper.thm_4_1",
+    "Sheil.Paper.abs_self_inversive",
+    "Sheil.Paper.abs_zeros_conj_inv",
+    "Sheil.Paper.abs_zeros_inv",
+    "Sheil.Paper.ex_5_1",
+    "Sheil.Paper.ex_5_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
