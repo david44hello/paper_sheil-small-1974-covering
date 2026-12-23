@@ -1,0 +1,171 @@
+version: v0.4
+project:
+  name: >-
+    Sheil-Small's (1974) covering problem has a positive answer
+  description: >-
+    Seven compared theorems: Theorems 3.1 and 4.1 of the paper, the answer to Sheil-Small's problem in three
+    forms, and Examples 5.1 and 5.2. For a polynomial P(z) = a_0 + a_1 z + ... + a_n z^n let A be the maximum
+    of the |a_k|, M the maximum of |P(z)| for |z| = 1, and P(D) the image of the open unit disc D.
+    (Hypothesis) Theorem 4.1 and the three forms of the answer are proved from one published theorem, the
+    hypothesis CoefHalfMax: if P has degree at least 1 and all its zeros lie on the unit circle, then |a_k| <=
+    M/2 for every k. O'Hara and Rodriguez (1974) and Saff and Sheil-Small (1974) proved it for every k except
+    n/2, and Kristiansen (1979, correction 1980) for k = n/2. (Theorem 4.1) If P has degree at most n, is not
+    constant and has |a_k| = |a_(n-k)| for 0 <= k <= n, then P(D) contains an open disc of radius A. (The
+    answer) The same conclusion holds for every self-inversive P, that is, P has degree n >= 1 and z^n
+    conj(P(1/conj(z))) = lambda P(z) with |lambda| = 1. It holds for every P of degree at least 1 with P(0) !=
+    0 whose zeros, with multiplicities, are symmetric under z -> 1/conj(z), and also for those whose zeros are
+    symmetric under z -> 1/z, which is the definition printed in Problem 4.24. (Theorem 3.1, no hypothesis)
+    Let P have degree at least 1 and all its zeros on the unit circle, and let |P(zeta)| = M with |zeta| = 1.
+    Then P(D) contains the open disc with centre P(zeta)/2 and radius M/2, no open disc in P(D) has a larger
+    radius, and P(D) contains an open disc of radius A exactly if 2A <= M. (Example 5.1, no hypothesis) For
+    P(z) = 1 + z^n, n >= 1, A = 1 and P(D) is the open disc with centre 1 and radius 1. So the radius A in
+    Theorem 4.1 cannot be increased, and the open disc cannot be replaced by a closed one. (Example 5.2, no
+    hypothesis) For P(z) = 1 + a z^m + z^(2m) with real a >= 4 and m >= 1, A = a, P(D) lies in the strip 2 - a
+    < Re w < 2 + a, contains the open disc with centre 2 and radius a and no open disc of larger radius, and P
+    has a zero in D. So the radius A is best possible also when A is large compared with |a_0|.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CV, math.CA]
+  msc2020: [30C10, 30C15, 26C10, 30A10]
+sources:
+- title: "Sheil-Small's (1974) covering problem has a positive answer"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.23908506
+  type: paper
+  location: https://doi.org/10.5281/zenodo.23908506
+  relationship: formalizes
+  note: >-
+    Short edition of the preprint. The formalization covers Theorems 3.1 and 4.1, the answer to the problem and
+    Examples 5.1 and 5.2, with the numbers of version 4.
+- title: "Research Problems in Function Theory, fiftieth anniversary edition"
+  authors: [Walter K. Hayman, Eleanor F. Lingham]
+  id: 10.1007/978-3-030-25165-9
+  type: book
+  location: https://doi.org/10.1007/978-3-030-25165-9
+  relationship: background
+  note: >-
+    Problem 4.24 is Sheil-Small's problem.
+- title: "Some properties of self-inversive polynomials"
+  authors: [P. J. O'Hara, R. S. Rodriguez]
+  id: 10.1090/S0002-9939-1974-0349967-5
+  type: article
+  location: https://doi.org/10.1090/S0002-9939-1974-0349967-5
+  relationship: background
+  note: >-
+    Proceedings of the American Mathematical Society 44 (1974), 331-335. Theorem 3 is the bound of the coefficients in
+    the hypothesis CoefHalfMax, except for the middle one.
+- title: "Coefficient and integral mean estimates for algebraic and trigonometric polynomials with restricted zeros"
+  authors: [E. B. Saff, T. Sheil-Small]
+  id: 10.1112/jlms/s2-9.1.16
+  type: article
+  location: https://doi.org/10.1112/jlms/s2-9.1.16
+  relationship: background
+  note: >-
+    Journal of the London Mathematical Society (2) 9 (1974), 16-22. Theorem 3 is the same bound.
+- title: "Some inequalities for algebraic and trigonometric polynomials"
+  authors: [G. K. Kristiansen]
+  id: 10.1112/jlms/s2-20.2.300
+  type: article
+  location: https://doi.org/10.1112/jlms/s2-20.2.300
+  relationship: background
+  note: >-
+    Journal of the London Mathematical Society (2) 20 (1979), 300-314, with the correction (2) 22 (1980), 575-576. The
+    bound of the middle coefficient, the last part of the hypothesis CoefHalfMax.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Sheil-Small's (1974) covering problem has a positive answer
+  abstract: >-
+    Machine-checked answer to a problem of Sheil-Small from 1974, Problem 4.24 in Research Problems in
+    Function Theory by Hayman and Lingham. Let P be a self-inversive polynomial of degree at least 1, so that
+    its zeros are symmetric with respect to the unit circle. Then the image of the open unit disc under P
+    contains an open disc whose radius A is the largest modulus of a coefficient of P. This holds for every
+    nonconstant polynomial with |a_k| = |a_(n-k)| for all k, and therefore also for the definition printed in
+    the problem, where the zeros are symmetric under z -> 1/z. The radius A cannot be increased, as 1 + z^n
+    shows. If all zeros of P lie on the unit circle, the largest open disc in the image has the radius M/2,
+    where M is the maximum of |P| on the unit circle. The answer is proved from one published theorem, which
+    is a named hypothesis: for polynomials with all zeros on the unit circle every coefficient has modulus at
+    most M/2 (O'Hara and Rodriguez 1974, Saff and Sheil-Small 1974, Kristiansen 1979). The theorem on the
+    radius M/2 and the examples do not need it. The new case, zeros off the unit circle, is reduced to the
+    case of zeros on the circle with the Hermitian form of Schur and Cohn.
+status:
+  completeness: complete
+  scope: >-
+    The compared theorems state Theorems 3.1 and 4.1 of the paper, the answer to the problem for
+    self-inversive polynomials and for the two symmetries of the zeros, and Examples 5.1 and 5.2. Theorem 4.1
+    and the three forms of the answer are proved given CoefHalfMax, a published theorem that the paper cites
+    as Theorem 3.4. Theorem 3.1 and the examples have no hypothesis from the literature. The lemmas and
+    remarks of the paper are proved in the library and are not compared, Corollary 3.5 given CoefHalfMax. The
+    expanded edition of the paper is not covered. CLAIM_MAP.tsv and WHAT_TO_READ.md give the details.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The paper cites the bound of the coefficients in the proof of Theorem 4.1, and Lean has it as a hypothesis
+    in the statement. The paper says that P maps the disc onto a domain that contains an open disc of radius
+    A. The compared theorems state the open disc, and the library proves that the image is open and connected.
+    The two theorems on symmetric zeros assume P(0) != 0, as Lemma 2.1 of the paper does, while the problem as
+    printed does not say it. In Example 5.2 Lean states that P has a zero in the disc, and the paper also says
+    where.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Sheil.Paper
+  statements:
+  - source: "Theorem 3.1: if all zeros lie on the unit circle, the largest open disc in the image has radius M/2."
+    lean: Sheil.Paper.thm_3_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.1: if P is not constant and |a_k| = |a_(n-k)| for all k, the image contains an open disc of radius A."
+    lean: Sheil.Paper.thm_4_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1: the answer to Sheil-Small's problem for self-inversive polynomials."
+    lean: Sheil.Paper.abs_self_inversive
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1: the answer for zeros that are symmetric under z -> 1/conj(z)."
+    lean: Sheil.Paper.abs_zeros_conj_inv
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 1: the answer for the problem as printed, zeros symmetric under z -> 1/z."
+    lean: Sheil.Paper.abs_zeros_inv
+    module: RegistryChallenge
+    status: proved
+  - source: "Example 5.1: 1 + z^n has A = 1 and the image is the open disc with centre 1 and radius 1."
+    lean: Sheil.Paper.ex_5_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Example 5.2: 1 + a z^m + z^(2m) with a >= 4, the largest open disc in the image has radius a."
+    lean: Sheil.Paper.ex_5_2
+    module: RegistryChallenge
+    status: proved
