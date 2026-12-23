@@ -1,13 +1,36 @@
-%
-%
-%
-%
-%
-%
-%
-%
-%
-%
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath}
+\usepackage[margin=1in]{geometry}
+\usepackage[shortlabels]{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, urlcolor=blue, linkcolor=black, citecolor=black, pdftitle={Sheil-Small's (1974) covering problem has a positive answer}, pdfauthor={Dave Goel}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\setlength{\emergencystretch}{3em}
+
+\title[Sheil-Small's covering problem]{Sheil-Small's (1974) covering problem\\ has a positive answer}
+\author{Dave Goel}
+\email{david44hello@gmail.com}
+\subjclass[2020]{Primary 30C10; Secondary 30C15, 42A05}
+\keywords{self-inversive polynomial, covering, Schur--Cohn form, de Bruijn's theorem}
+\makeatletter\def\@setdate{\@date\@addpunct.}\makeatother
+\date{}
+\dedicatory{\upshape\small \href{https://doi.org/10.5281/zenodo.23908507}{November 6, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/MLQSW.JGYAL}{mathpreprints.org/MLQSW.JGYAL}}
+
+\usepackage{xurl}
+\begin{document}
 
 \begin{abstract}
 Sheil-Small asked whether every non-constant self-inversive polynomial maps the unit disc onto a domain containing an open disc whose
@@ -22,17 +45,17 @@ the maximum modulus, so the question is equivalent to
 the known bound: every coefficient has modulus at most half this maximum (O'Hara--Rodriguez, Saff--Sheil-Small, Kristiansen).
 The new case, zeros off the unit circle, is reduced
 to the circle case with the
-Schur--Cohn Hermitian form.\iflong\else{} These results are verified in Lean.\footnotemark[1]\fi{}
-\iflong
-This expanded version adds a description by rays of the image of a self-inversive polynomial,
-two examples, and the trigonometric form of the middle case.\footnotemark
-\fi
-\end{abstract}\maketitle\iflong{\footnotesize\leftskip=3pc\rightskip=3pc\noindent\itshape This is the expanded version of the paper D.~Goel, \emph{Sheil-Small's (1974) covering problem has a positive answer}~\cite{S}, at {\upshape\url{https://hexagonmath.org/2611.00154}}\spacefactor=3000\relax\par}\fi\footnotetext[1]{These results are verified in Lean~4 given the stated hypotheses described next, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Lean source: \url{https://github.com/david44hello/paper_sheil-small-1974-covering/tree/v3.20/lean} ---
-Details: all 52 claims of this short paper (55 comparator targets; 43 claims proved unconditionally and 8 derived from the single stated published coefficient bound of Theorem~\ref{thm:coef}, O'Hara--Rodriguez 1974, Saff--Sheil-Small 1974, Kristiansen 1979--1980, taken as a single cited axiom \texttt{Sheil.Cited.coef\_half\_max}, plus 1 cited) are verified in Lean~4; expanded-version results lie outside this formalization.}
-%
-%
-
-%
+Schur--Cohn Hermitian form.\footnotemark[2]
+\end{abstract}\maketitle\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_sheil-small-1974-covering/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-06, 09:36 UTC} --- v3.40: \href{https://doi.org/10.5281/zenodo.23908507}{doi:10.5281/zenodo.23908507} (latest \href{https://doi.org/10.5281/zenodo.23908506}{23908506}) $\cdot$ \href{https://hexagonmath.org/2611.00154}{Hexagon 2611.00154}
+\item \textbf{2026-11-17, 20:54 UTC} --- v3.60: \href{https://doi.org/10.5281/zenodo.24324735}{doi:10.5281/zenodo.24324735}
+\item \textbf{2026-12-20, 16:11 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25455508}{doi:10.5281/zenodo.25455508} $\cdot$ \href{https://github.com/david44hello/paper_sheil-small-1974-covering/tree/v4}{GitHub v4}
+\item \textbf{2026-12-23, 04:09 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25551213}{doi:10.5281/zenodo.25551213} $\cdot$ \href{https://github.com/david44hello/paper_sheil-small-1974-covering/tree/v5}{GitHub v5}
+\end{itemize}
+Expanded version, with further results~\cite{G}: \url{https://hexagonmath.org/2611.00519}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_sheil-small-1974-covering/tree/v3.20/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 47 of 55 checked statements are proved unconditionally (Lemmas~2.1, 2.2, and~3.2, Theorem~3.1, Proposition~3.3, Examples~5.1 and~5.2, Remark~4.2, in part as implications from the bound for~$k\ne n/2$, Figure~2, the note after Theorem~3.4, the steps in the proof of~Theorem~4.1 that do not use Theorem~3.4, and single claims of the introduction, with one example no longer printed), and 8 (Theorem~4.1 and its cases for self-inversive polynomials and for zeros symmetric under taking reciprocals, Corollary~3.5, the polynomial of Figure~1, and Theorem~3.4, which only restates the axiom) are proved using 1 explicitly declared cited axiom (the bound of O'Hara, Rodriguez, Saff, Sheil-Small, and Kristiansen in~Theorem~3.4, not formalized in Lean).}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -68,10 +91,7 @@ affirmative. The table and Figure~\ref{fig:result} compare our results with what
 \hline
 Open: Problem~4.24 of \cite{HL19}, with no progress reported. & Every non-constant $P$ with $|a_k|=|a_{n-k}|$ for all $k$ (in particular every self-inversive $P$) maps $\D$ onto a
 domain containing an open disc of radius $A$ (Theorem~\ref{thm:main}). \\
-%
 \hline
-%
-%
 The disc of radius $M/2$ follows from de Bruijn's theorem (1947; see Lemma~\ref{lem:cover}), applied at a point $\zeta$ of
 maximum modulus, where $\zeta P'(\zeta)=\frac n2P(\zeta)$ (an identity implicit in Saff and Sheil-Small, 1974). The
 inequality $M\ge2A$ (asked by Hayman, 1967) was proved by O'Hara--Rodriguez and Saff--Sheil-Small (1974) except for the
@@ -116,7 +136,6 @@ $M(P)\ge2A(P)$; there the inequality is misprinted as $M\le2A$ \cite[Update~4.2]
 and, independently, Saff and Sheil-Small \cite[Theorem~3]{SS74} proved $|a_k|\le M/2$ for every $k$ except the middle index
 $k=n/2$ ($n$ even). Kristiansen \cite{Kr79,Kr80} proved the middle case; see \cite[Update~4.2]{HL19}, and \cite{RS02}
 for an account of his proof.
-%
 
 The disc of radius $M/2$ in Theorem~\ref{thm:circle} comes from a covering theorem of de Bruijn
 \cite{dB47} (Lemma~\ref{lem:cover} is the form we use), applied at a point $\zeta$ of maximum modulus, where $\zeta P'(\zeta)=\frac n2P(\zeta)$. Each ingredient
@@ -149,13 +168,7 @@ Section~\ref{sec:prelim} relates the two readings to the condition $|a_k|=|a_{n-
 values. Section~\ref{sec:circle} proves
 Theorem~\ref{thm:circle}, Section~\ref{sec:proof} proves Theorem~\ref{thm:main}, and Section~\ref{sec:sharp} discusses
 sharpness.
-\iflong
-This paper is an expanded version of \cite{S}. Sections~\ref{sec:ray}--\ref{sec:middle} add a description of $P(\D)$ by rays for self-inversive $P$,
-which shows that $P(\D)\cup\{0\}$ is star-shaped; two examples; and, following O'Hara and Rodriguez \cite{OR74}, the
-trigonometric form of the middle case.\enlargethispage{2\baselineskip}
-\else
 Further results appear in the expanded version \cite{G}.
-\fi
 
 \section{Self-inversive polynomials and omitted values}\label{sec:prelim}
 
@@ -451,148 +464,23 @@ the proof is $D(2,a)$ (Figure~\ref{fig:examples}, right, for $a=4$, $m=1$).
 \end{example}
 
 
-\iflong
-\section{The ray criterion and the star shape of the image}\label{sec:ray}
-
-For a polynomial $F$ with $F^{*}=F$, the image $F(\D)$ can be read off from the boundary curve $t\mapsto F(e^{it})$, ray by
-ray. We first show how a single point of the curve forces a whole segment of a ray into the image.
-
-\begin{lemma}[Ray lemma]\label{lem:ray}
-Let $F$ be a polynomial of degree at most $n$ with $F^{*}=F$. Let $w\ne0$, and let $\xi$ be a point of the unit circle with
-$\xi^{n}=w/\bar w$. If $\operatorname{Re}\bigl(F(\xi)/w\bigr)>1$, then $w\in F(\D)$.
-\end{lemma}
-
-\begin{proof}
-Suppose that $w\notin F(\D)$. Then $H=F-w$ has no zero in $\D$, and $H^{*}=F^{*}-\bar w z^{n}=F-\bar wz^{n}$. Setting
-$\eta=z$ in \eqref{eq:one-factor} gives $|1-\bar\beta z|^2-|z-\beta|^2=(1-|\beta|^2)(1-|z|^2)\ge0$ for $z\in\D$, so by
-\eqref{eq:factor} $|H^{*}(z)|\le|H(z)|$ in $\D$. For $0<r<1$ the point $z=r\xi$ lies in $\D$, and
-$\bar w z^{n}=r^{n}\bar w\,\xi^{n}=r^{n}w$; therefore $|F(r\xi)-r^{n}w|\le|F(r\xi)-w|$. Squaring both sides and cancelling
-$|F(r\xi)|^2$, we get $2(1-r^{n})\operatorname{Re}\bigl(F(r\xi)\bar w\bigr)\le(1-r^{2n})|w|^2$, that is,
-\[
-\operatorname{Re}\frac{F(r\xi)}{w}\le\frac{1+r^{n}}{2}.
-\]
-Letting $r\to1$ gives $\operatorname{Re}\bigl(F(\xi)/w\bigr)\le1$, contrary to the hypothesis.
-\end{proof}
-
-\begin{theorem}\label{thm:ray}
-Let $F$ be a polynomial of degree $n\ge1$ with $F^{*}=F$, and let $w\ne0$. Then $w\in F(\D)$ if and only if there are a
-point $\xi$ of the unit circle and a number $s>1$ with $F(\xi)=sw$. Consequently $F(\D)\cup\{0\}$ is star-shaped with respect
-to $0$.
-\end{theorem}
-
-\begin{proof}
-Let $\Xi=\{\xi:\xi^{n}=w/\bar w\}$. It consists of $n$ distinct points of the unit circle. For $|\xi|=1$ the identity
-$F^{*}=F$ gives $F(\xi)=\xi^{n}\,\overline{F(\xi)}$. If $F(\xi)=sw$ with $s>0$, this gives $\xi^{n}=w/\bar w$, so
-$\xi\in\Xi$. For every $\xi\in\Xi$ the same identity shows that $F(\xi)/w$ is real.
-
-If $F(\xi)=sw$ with $s>1$, then $\xi\in\Xi$ and $\operatorname{Re}(F(\xi)/w)=s>1$, so $w\in F(\D)$ by Lemma~\ref{lem:ray}.
-
-Conversely, suppose that $F(\xi)/w\le1$ for every $\xi\in\Xi$; we show that $w\notin F(\D)$. Consider the rational function
-\[
-\Phi(z)=\frac{F(z)-w}{w-\bar w z^{n}}.
-\]
-Its denominator vanishes exactly on $\Xi$, and nowhere in $\D$. At $\xi\in\Xi$ the derivative of the denominator is
-$-n\bar w\xi^{n-1}=-nw/\xi$, so $\Phi$ has at most a simple pole at $\xi$, with residue $-2c_\xi\,\xi$, where
-$c_\xi=\bigl(F(\xi)/w-1\bigr)/(2n)$ is real and $\le0$. The function $(\xi+z)/(\xi-z)$ has residue $-2\xi$ at $\xi$.
-Therefore
-\[
-G(z)=\Phi(z)-\sum_{\xi\in\Xi}c_\xi\,\frac{\xi+z}{\xi-z}
-\]
-is a rational function without poles in $\C$. It is bounded at infinity, because $\deg(F-w)\le n$, so $G$ is constant.
-On the unit circle outside $\Xi$ we have $H=F-w\ne0$, because a point of the circle where $F=w$ lies in $\Xi$ (by the
-first paragraph of the proof, with $s=1$). On this set $H^{*}=F-\bar wz^{n}$ and $|H^{*}|=|H|$, so $\Phi=H/(H^{*}-H)=1/(B-1)$ with
-$B=H^{*}/H$ of modulus $1$; hence $\operatorname{Re}\Phi=-1/2$ there. Also
-$\operatorname{Re}\bigl((\xi+z)/(\xi-z)\bigr)=(1-|z|^2)/|\xi-z|^2$, which vanishes on the circle. So
-$\operatorname{Re}G=-1/2$, and for $z\in\D$
-\[
-\operatorname{Re}\Phi(z)=-\frac12+\sum_{\xi\in\Xi}c_\xi\,\frac{1-|z|^2}{|\xi-z|^2}\le-\frac12.
-\]
-In particular $\Phi$ has no zero in $\D$, so neither has $F-w$, and $w\notin F(\D)$.
-
-For the last statement, let $w\in F(\D)$, $w\ne0$, and choose $\xi$ and $s>1$ with $F(\xi)=sw$. For $0<\sigma\le1$ we have
-$F(\xi)=(s/\sigma)(\sigma w)$ with $s/\sigma>1$, so $\sigma w\in F(\D)$.
-\end{proof}
-
-If $F^{*}=\lambda F$ with $|\lambda|=1$, choose $\mu$ with $\mu^2=\lambda$; then $(\mu F)^{*}=\bar\mu\lambda F=\mu F$. So
-Theorem~\ref{thm:ray} applies to $\mu F$, and $F(\D)\cup\{0\}$ is star-shaped with respect to $0$ for every self-inversive
-$F$. When $F$ has a zero in $\D$, the image $F(\D)$ itself is star-shaped with respect to $0$.
-
-\section{Two examples}\label{sec:examples}
-
-The first example shows that the disc of radius $M/2$ in Proposition~\ref{prop:half} needs self-inversivity: the weaker
-condition~\eqref{eq:mirror} is not enough.
-
-\begin{example}\label{ex:cubic}
-Let $c=(1-2i)/\sqrt5$, so $|c|=1$, and $Q(z)=z^3-z^2-z+c$. All four coefficients have modulus $1$, so $Q$
-satisfies~\eqref{eq:mirror} and $A(Q)=1$. Put $w_*=c-1$ and $F(z)=Q(z)-w_*=z^3-z^2-z+1=(z-1)^2(z+1)$. The zeros of $F$ lie on
-the unit circle, so $w_*\notin Q(\D)$. For $z=e^{it}$ and $x=\cos t$,
-\[
-|F(z)|^2=|z-1|^4\,|z+1|^2=8(1-x)^2(1+x),
-\]
-and $(1-x)^2(1+x)$ has derivative $-(1-x)(1+3x)$, so its maximum on $[-1,1]$ is $32/27$, at $x=-1/3$. Hence
-$M(F)=16/(3\sqrt3)$, and by the maximum principle $Q(\D)\subset D(w_*,M(F))$. As in the proof of Theorem~\ref{thm:circle},
-every disc in $Q(\D)$ has radius at most $M(F)/2=8/(3\sqrt3)\approx1.540$. On the other hand,
-$Q(i)=1-2i+c=(1+1/\sqrt5)(1-2i)$, so $M(Q)\ge|Q(i)|=1+\sqrt5$ and $M(Q)/2\ge(1+\sqrt5)/2\approx1.618$. So $Q(\D)$ contains
-no disc of radius $M(Q)/2$, although it contains one of radius $A(Q)=1$ by Theorem~\ref{thm:main}.
-\end{example}
-
-The second example shows that the exceptional value $w_*$ in the proof of Theorem~\ref{thm:main} can indeed be omitted.
-
-\begin{example}\label{ex:cube}
-Let $P(z)=(1+z)^3=1+3z+3z^2+z^3$. Here $a_0=a_3=1$ and $A=3$, attained at $j=1$, so $E=a_2/\overline{a_1}=1$, the disc of
-\eqref{eq:punctured} is $D(2,3)$, and $w_*=0$. Since the only zero of $P$ is $-1$, the value $0$ is omitted (Figure~\ref{fig:cube}; compare Figure~\ref{fig:punctured}, right), although it
-lies in $D(2,3)$. So $D(2,3)\not\subset P(\D)$, and the proof needs its last case, in which $w_*$ is omitted: all zeros of $P$ lie on the unit
-circle, $M(P)=8$, and Theorem~\ref{thm:circle} gives the disc $D(4,4)$, of the largest possible radius $M(P)/2=4$.
-\end{example}\input{fig_cube_float}
-
-\section{The middle coefficient}\label{sec:middle}
-
-Theorem~\ref{thm:circle} shows that, for polynomials with all zeros on the unit circle, our covering statement is
-equivalent to Theorem~\ref{thm:coef}; in particular it implies the middle case $k=n/2$. That case has a natural
-trigonometric form, observed by O'Hara and Rodriguez \cite[Section~2, Remark~D]{OR74}; Kristiansen \cite{Kr79} works in
-this trigonometric setting. Let $n=2m$ and let $P$ have all zeros on the unit circle; after multiplying $P$ by a unimodular
-constant we may assume $P^{*}=P$ (Lemma~\ref{lem:classes} and the remark after Theorem~\ref{thm:ray}). Then
-$R(t)=e^{-imt}P(e^{it})=\sum_{k=0}^{2m}a_ke^{i(k-m)t}$ is a real trigonometric polynomial of degree $m$ (the polynomial
-$T$ introduced after Theorem~\ref{thm:coef}, with $c=1$), with mean value $a_m$ and maximum modulus $M(P)$. Its $2m$
-zeros in a period correspond, with multiplicity, to those of $P$ through $z=e^{it}$, and every real trigonometric
-polynomial of degree $m$ with $2m$ real zeros in a period arises in this way. So the middle case of Theorem~\ref{thm:coef}
-says:
-\begin{quote}
-a real trigonometric polynomial of degree $m$ with $2m$ real zeros in a period (counted with multiplicity) has a mean value
-whose absolute value is at most half its maximum modulus.
-\end{quote}
-When $R\ge0$, every zero of $R$ has even multiplicity, and by the Fej\'er--Riesz theorem $R=|q(e^{it})|^2$ for a polynomial $q$ of degree $m$ with all its
-zeros on the unit circle; then the mean of $R$ is $\sum_k|q_k|^2$ and the maximum of $R$ is $M(q)^2$. For such $q$,
-O'Hara and Rodriguez proved $2\sum_k|q_k|^2\le M(q)^2$ \cite[Corollary~1]{OR74}; hence $a_m\le M(P)/2$, and the middle
-case holds when $R\ge0$. Here $P=\lambda q^2$ with $|\lambda|=1$, so this is \cite[Section~2, Remark~A]{OR74} read in the
-other direction: there the middle coefficient of $q^2$ is shown to have modulus $\sum_k|q_k|^2$.
-\fi
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, alternating between Anthropic's Claude and OpenAI's ChatGPT. The author takes full responsibility for the paper.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{99}
-%
 \bibitem{Co22} A.~Cohn, \"Uber die Anzahl der Wurzeln einer algebraischen Gleichung in einem Kreise, \emph{Math.\ Z.}
 \textbf{14} (1922), 110--148.
 \bibitem{dB47} N.~G.~de Bruijn, Inequalities concerning polynomials in the complex domain, \emph{Nederl.\ Akad.\
 Wetensch., Proc.} \textbf{50} (1947), 1265--1272 (= \emph{Indag.\ Math.} \textbf{9} (1947), 591--598).
-\iflong
-\bibitem{S} D.~Goel, Sheil-Small's (1974) covering problem has a positive answer,
-Zenodo (2026), \url{https://doi.org/10.5281/zenodo.23908506}
-\else
 \bibitem{G} D.~Goel, Sheil-Small's (1974) covering problem has a positive answer, and other miscellanea, Zenodo (2026),
 \url{https://doi.org/10.5281/zenodo.23908407}
-\fi
 \bibitem{Ha67} W.~K.~Hayman, \emph{Research Problems in Function Theory}, Athlone Press, London, 1967.
 \bibitem{Ha74} New problems, in \emph{Proceedings of the Symposium on Complex Analysis, Canterbury, 1973} (J.~Clunie and
 W.~K.~Hayman, eds.), London Math.\ Soc.\ Lecture Note Ser.\ \textbf{12}, Cambridge Univ.\ Press, Cambridge, 1974,
 pp.~155--180.
 \bibitem{HL19} W.~K.~Hayman and E.~F.~Lingham, \emph{Research Problems in Function Theory}, Fiftieth anniversary edition,
 Problem Books in Mathematics, Springer, Cham, 2019; arXiv:1809.07200.
-%
-%
-%
 \bibitem{Kr79} G.~K.~Kristiansen, Some inequalities for algebraic and trigonometric polynomials, \emph{J.\ London Math.\
 Soc.\ (2)} \textbf{20} (1979), 300--314.
 \bibitem{Kr80} G.~K.~Kristiansen, Some inequalities for algebraic and trigonometric polynomials (correction),
@@ -605,8 +493,6 @@ Providence, RI, 1966.
 Math.\ Soc.} \textbf{44} (1974), 331--335.
 \bibitem{RS02} Q.~I.~Rahman and G.~Schmeisser, \emph{Analytic Theory of Polynomials}, London Math.\ Soc.\ Monographs
 (N.S.) \textbf{26}, Oxford Univ.\ Press, Oxford, 2002.
-%
-%
 \bibitem{SS74} E.~B.~Saff and T.~Sheil-Small, Coefficient and integral mean estimates for algebraic and trigonometric
 polynomials with restricted zeros, \emph{J.\ London Math.\ Soc.\ (2)} \textbf{9} (1974), 16--22.
 \bibitem{Sc17} I.~Schur, \"Uber Potenzreihen, die im Innern des Einheitskreises beschr\"ankt sind, \emph{J.\ Reine
@@ -614,3 +500,4 @@ Angew.\ Math.} \textbf{147} (1917), 205--232.
 \bibitem{SS02} T.~Sheil-Small, \emph{Complex Polynomials}, Cambridge Stud.\ Adv.\ Math.\ \textbf{75}, Cambridge Univ.\
 Press, Cambridge, 2002.
 \end{thebibliography}
+\end{document}
