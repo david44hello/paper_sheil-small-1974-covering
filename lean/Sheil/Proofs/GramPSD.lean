@@ -1,8 +1,15 @@
-/- Sheil/Proofs/GramPSD.lean — proofs of the rows schurCohn_posSemidef, lem_2_2_b of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Proofs.SchurIdentity
-import Sheil.Proofs.Factor
-import Sheil.Proofs.GramExpansion
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Proofs.SchurIdentity
+public import Sheil.Proofs.Factor
+public import Sheil.Proofs.GramExpansion
+
+/-!
+# Proof of Lemma 2.2(b): the Schur-Cohn matrix is positive semidefinite
+-/
+
+@[expose] public section
 
 namespace Sheil.Proofs
 
@@ -111,7 +118,5 @@ theorem lem_2_2_b_proved (n : ℕ) (H : ℂ[X]) (hdeg : H.natDegree ≤ n)
   intro z eta hne
   apply (eq_div_iff (sub_ne_zero.mpr (Ne.symm hne))).mpr
   simpa only [mul_comm] using schurCohn_identity n H hdeg z eta
-
-#print axioms lem_2_2_b_proved
 
 end Sheil.Proofs

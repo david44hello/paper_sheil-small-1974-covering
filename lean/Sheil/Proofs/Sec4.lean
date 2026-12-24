@@ -1,13 +1,20 @@
-/- Sheil/Proofs/Sec4.lean — proofs of the rows thm_4_1_case1, eq_minor, eq_punctured, thm_4_1_case2_diag, thm_4_1_wstar, rem_4_2_wstar_taken and 4 more of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Proofs.Basic
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Proofs.Basic
+
+/-!
+# Proof of Theorem 4.1 and of parts of Remark 4.2
+-/
+
+@[expose] public section
 
 namespace Sheil
 
 open Polynomial ComplexConjugate
 open scoped ComplexOrder
 
-/-- The PSD half of Lemma 2.2(b), as a hypothesis type (proved in Sheil/Proofs/Lemma22.lean). -/
+/-- The positivity in Lemma 2.2(b) as a proposition (proved as part of `lem_2_2_b_proved`). -/
 def HypPSD : Prop :=
   ∀ (n : ℕ) (H : ℂ[X]), H.natDegree ≤ n → (∀ z ∈ unitDisc, H.eval z ≠ 0) → (schurCohn n H).PosSemidef
 
@@ -58,12 +65,12 @@ theorem coeff_sub_C_of_ne {P : ℂ[X]} {w : ℂ} {k : ℕ} (hk : k ≠ 0) : (P -
 
 /-! ### Entries of the Schur-Cohn matrix -/
 
-/-- The first row: `K_{0j} = h_0 conj(h_j) - conj(h_n) h_{n-j}` (eq:entries). -/
+/-- The first row: `K_{0j} = h_0 conj(h_j) - conj(h_n) h_{n-j}` (Eq. (2)). -/
 theorem schurCohn_zero_left (n : ℕ) (H : ℂ[X]) (h0 : 0 < n) (j : Fin n) :
     schurCohn n H ⟨0, h0⟩ j = H.coeff 0 * conj (H.coeff j) - conj (H.coeff n) * H.coeff (n - j) := by
   simp [schurCohn]
 
-/-- If `|h_k| = |h_{n-k}|` for `1 ≤ k ≤ n-1`, every diagonal entry is `|h_0|^2 - |h_n|^2` (P025_body.tex:349, 360). -/
+/-- If `|h_k| = |h_{n-k}|` for `1 ≤ k ≤ n-1`, every diagonal entry is `|h_0|^2 - |h_n|^2`. -/
 theorem schurCohn_diag_of_mirror (n : ℕ) (H : ℂ[X])
     (hmid : ∀ k, 1 ≤ k → k + 1 ≤ n → ‖H.coeff k‖ = ‖H.coeff (n - k)‖) (j : Fin n) :
     schurCohn n H j j = ((‖H.coeff 0‖ ^ 2 - ‖H.coeff n‖ ^ 2 : ℝ) : ℂ) := by
@@ -88,7 +95,7 @@ theorem schurCohn_diag_of_mirror (n : ℕ) (H : ℂ[X])
   push_cast
   ring
 
-/-- For `P` with (eq:mirror) and `n ≥ 1`, `H = P - w` satisfies the hypothesis of `schurCohn_diag_of_mirror`. -/
+/-- For `P` with condition (4) and `n ≥ 1`, `H = P - w` satisfies the hypothesis of `schurCohn_diag_of_mirror`. -/
 theorem mirror_mid_sub_C {n : ℕ} {P : ℂ[X]} (hmir : Mirror n P) (w : ℂ) :
     ∀ k, 1 ≤ k → k + 1 ≤ n → ‖(P - C w).coeff k‖ = ‖(P - C w).coeff (n - k)‖ := by
   intro k hk1 hk2
@@ -108,7 +115,7 @@ theorem minor_zero_j {n : ℕ} {K : Matrix (Fin n) (Fin n) ℂ} (hK : K.PosSemid
   have : ‖K ⟨0, h0⟩ j‖ ^ 2 ≤ d ^ 2 := by nlinarith
   nlinarith [norm_nonneg (K ⟨0, h0⟩ j)]
 
-/-! ### Case 1: `a_0 = 0` (P025_body.tex:346-353) -/
+/-! ### Case 1: `a_0 = 0` -/
 
 /-- Case 1, the omitted-value bound: every omitted `w` is non-zero and has `|w| ≥ |a_j|` for `1 ≤ j ≤ n-1`. -/
 theorem case1_omitted (hPSD : HypPSD) {n : ℕ} (hn : 1 ≤ n) {P : ℂ[X]} (hdeg : P.natDegree ≤ n)
@@ -137,7 +144,7 @@ theorem case1_omitted (hPSD : HypPSD) {n : ℕ} (hn : 1 ≤ n) {P : ℂ[X]} (hde
   have hwpos : 0 < ‖w‖ := norm_pos_iff.mpr hw0
   nlinarith
 
-/-- Case 1 (P025_body.tex:346-353), all its claims. -/
+/-- Case 1, all its statements. -/
 theorem thm_4_1_case1_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (hdeg : P.natDegree ≤ n)
     (hnc : 0 < P.natDegree) (hmir : Mirror n P) (h0 : P.coeff 0 = 0) :
     P.coeff n = 0 ∧ 2 ≤ n ∧ (∃ j : ℕ, 1 ≤ j ∧ j ≤ n - 1 ∧ ‖P.coeff j‖ = coefMax n P) ∧
@@ -162,9 +169,9 @@ theorem thm_4_1_case1_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (
   rw [Metric.mem_ball, dist_zero_right] at hw
   linarith
 
-/-! ### Case 2 after the normalization `a_0 = a_n = 1` (P025_body.tex:359-385) -/
+/-! ### Case 2 after the normalization `a_0 = a_n = 1` -/
 
-/-- The diagonal: `K_{jj} = |1 - w|^2 - 1` for `H = P - w`, every `w` and `j` (P025_body.tex:359-362). -/
+/-- The diagonal: `K_{jj} = |1 - w|^2 - 1` for `H = P - w`, every `w` and `j`. -/
 theorem case2_diag {n : ℕ} (hn : 1 ≤ n) {P : ℂ[X]} (hmir : Mirror n P) (h0 : P.coeff 0 = 1)
     (hn1 : P.coeff n = 1) (w : ℂ) (j : Fin n) :
     schurCohn n (P - C w) j j = ((‖1 - w‖ ^ 2 - 1 : ℝ) : ℂ) := by
@@ -174,7 +181,7 @@ theorem case2_diag {n : ℕ} (hn : 1 ≤ n) {P : ℂ[X]} (hmir : Mirror n P) (h0
   simp
 
 /-- An omitted value `w` (normalized `P`): `|w - 1| ≥ 1`, and for `1 ≤ j ≤ n-1`, with `E = a_{n-j}/conj(a_j)`,
-`|a_j| |(w - 1) + E| ≤ |w - 1|^2 - 1` (the `2 × 2` minor, P025_body.tex:362-372). -/
+`|a_j| |(w - 1) + E| ≤ |w - 1|^2 - 1` (the `2 × 2` minor). -/
 theorem case2_omitted (hPSD : HypPSD) {n : ℕ} (hn : 1 ≤ n) {P : ℂ[X]} (hdeg : P.natDegree ≤ n)
     (hmir : Mirror n P) (h0 : P.coeff 0 = 1) (hn1 : P.coeff n = 1) {w : ℂ} (hw : w ∉ discImage P) :
     1 ≤ ‖w - 1‖ ∧ ∀ j : ℕ, 1 ≤ j → j + 1 ≤ n →
@@ -209,7 +216,7 @@ theorem sq_sub_le_mul (u E : ℂ) : ‖u‖ ^ 2 - ‖E‖ ^ 2 ≤ ‖u + E‖ * 
   rw [← norm_mul, show (u + E) * (u - E) = u ^ 2 - E ^ 2 by ring, ← norm_pow, ← norm_pow]
   exact norm_sub_norm_le _ _
 
-/-- Eq. (eq:minor), P025_body.tex:367-372 (row `eq_minor`). -/
+/-- Eq. (5). -/
 theorem eq_minor_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (hdeg : P.natDegree ≤ n)
     (hmir : Mirror n P) (h0 : P.coeff 0 = 1) (hn1 : P.coeff n = 1) (hA : 1 < coefMax n P) :
     (∃ j : ℕ, 1 ≤ j ∧ j ≤ n - 1 ∧ ‖P.coeff j‖ = coefMax n P) ∧
@@ -231,7 +238,7 @@ theorem eq_minor_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (hdeg 
       have := (case2_omitted hPSD hn hdeg hmir h0 hn1 hw).2 j hj1 (by omega)
       rwa [hjA] at this
 
-/-- Eq. (eq:punctured), P025_body.tex:373-378 (row `eq_punctured`). -/
+/-- Eq. (6). -/
 theorem eq_punctured_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (hdeg : P.natDegree ≤ n)
     (hmir : Mirror n P) (h0 : P.coeff 0 = 1) (hn1 : P.coeff n = 1) (hA : 1 < coefMax n P) (j : ℕ)
     (hj1 : 1 ≤ j) (hjn : j ≤ n - 1) (hjA : ‖P.coeff j‖ = coefMax n P) :
@@ -254,7 +261,7 @@ theorem eq_punctured_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (h
   rw [Metric.mem_ball, dist_eq_norm, show w - (1 + E) = w - 1 - E by ring] at hwb
   linarith
 
-/-- The case `A = 1` (P025_body.tex:364-365): `D(1,1) ⊆ P(𝔻)`. -/
+/-- The case `A = 1`: `D(1,1) ⊆ P(𝔻)`. -/
 theorem case2_A_one (hPSD : HypPSD) {n : ℕ} (hn : 1 ≤ n) {P : ℂ[X]} (hdeg : P.natDegree ≤ n)
     (hmir : Mirror n P) (h0 : P.coeff 0 = 1) (hn1 : P.coeff n = 1) : Metric.ball 1 1 ⊆ discImage P := by
   intro w hw
@@ -263,7 +270,7 @@ theorem case2_A_one (hPSD : HypPSD) {n : ℕ} (hn : 1 ≤ n) {P : ℂ[X]} (hdeg 
   rw [Metric.mem_ball, dist_eq_norm] at hw
   linarith
 
-/-- Theorem 4.1, Case 2 diagonal step (row `thm_4_1_case2_diag`). -/
+/-- Theorem 4.1, Case 2 of the proof, the diagonal step. -/
 theorem thm_4_1_case2_diag_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (hdeg : P.natDegree ≤ n)
     (hmir : Mirror n P) (h0 : P.coeff 0 = 1) (hn1 : P.coeff n = 1) :
     (∀ w : ℂ, ∀ j : Fin n, schurCohn n (P - C w) j j = ((‖1 - w‖ ^ 2 - 1 : ℝ) : ℂ)) ∧
@@ -272,7 +279,7 @@ theorem thm_4_1_case2_diag_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[
   ⟨case2_diag hn hmir h0 hn1, fun _ hw => (case2_omitted hPSD hn hdeg hmir h0 hn1 hw).1,
     fun _ => case2_A_one hPSD hn hdeg hmir h0 hn1⟩
 
-/-! ### The exceptional value `w_*` (P025_body.tex:380-385) -/
+/-! ### The exceptional value `w_*` -/
 
 theorem one_le_multiset_prod (s : Multiset ℝ) (h1 : ∀ x ∈ s, 1 ≤ x) : 1 ≤ s.prod := by
   induction s using Multiset.induction_on with
@@ -299,8 +306,8 @@ theorem eq_one_of_multiset_prod (s : Multiset ℝ) (h1 : ∀ x ∈ s, 1 ≤ x) (
     · exact ha1
     · exact ih ht1 htp1 x hxt
 
-/-- A monic polynomial with no zero in `𝔻` and `|H(0)| = 1` has all its zeros on the unit circle
-(P025_body.tex:381-382: "its n zeros have modulus at least 1, while their product has modulus |E| = 1"). -/
+/-- A monic polynomial with no zero in `𝔻` and `|H(0)| = 1` has all its zeros on the unit circle:
+the zeros have modulus at least 1, and their product has modulus 1. -/
 theorem zerosOnCircle_of_monic {H : ℂ[X]} (hmon : H.Monic) (hD : ∀ z ∈ unitDisc, H.eval z ≠ 0)
     (h0 : ‖H.coeff 0‖ = 1) : ZerosOnCircle H := by
   have hH0 : H ≠ 0 := hmon.ne_zero
@@ -338,7 +345,7 @@ theorem zerosOnCircle_of_monic {H : ℂ[X]} (hmon : H.Monic) (hD : ∀ z ∈ uni
   intro z hz
   exact hall ‖z‖ (Multiset.mem_map_of_mem _ ((mem_roots hH0).mpr hz))
 
-/-- Row `thm_4_1_wstar` (P025_body.tex:380-385). -/
+/-- Theorem 4.1, Case 2 of the proof: the polynomial `S = P - w_*` when `w_*` is omitted. -/
 theorem thm_4_1_wstar_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (hdeg : P.natDegree ≤ n)
     (hmir : Mirror n P) (h0 : P.coeff 0 = 1) (hn1 : P.coeff n = 1) (hA : 1 < coefMax n P) (j : ℕ)
     (hj1 : 1 ≤ j) (hjn : j ≤ n - 1) (hjA : ‖P.coeff j‖ = coefMax n P)
@@ -376,7 +383,7 @@ theorem thm_4_1_wstar_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (
       exact ⟨z, hz, by simp [hH]⟩
   exact ⟨hHdeg, hH0, hHn, hcirc, hcoef, himg⟩
 
-/-- Row `rem_4_2_wstar_taken` (P025_body.tex:380, 388-390): if `w_*` is taken, `D(1+E, A) ⊆ P(𝔻)`. -/
+/-- Remark 4.2: if `w_*` is taken, then `D(1+E, A) ⊆ P(𝔻)`. -/
 theorem rem_4_2_wstar_taken_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (hdeg : P.natDegree ≤ n)
     (hmir : Mirror n P) (h0 : P.coeff 0 = 1) (hn1 : P.coeff n = 1) (hA : 1 < coefMax n P) (j : ℕ)
     (hj1 : 1 ≤ j) (hjn : j ≤ n - 1) (hjA : ‖P.coeff j‖ = coefMax n P)
@@ -387,7 +394,7 @@ theorem rem_4_2_wstar_taken_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ
   · exact hwe ▸ hw
   · exact eq_punctured_of hPSD n hn P hdeg hmir h0 hn1 hA j hj1 hjn hjA ⟨hwb, hwe⟩
 
-/-- Row `rem_4_2_dist` (P025_body.tex:388-389). -/
+/-- Remark 4.2: the distance of `w_*` and `1 + E` is 2. -/
 theorem rem_4_2_dist_of (E : ℂ) (hE : ‖E‖ = 1) (A : ℝ) :
     ‖(1 - E) - (1 + E)‖ = 2 ∧ ((1 - E) ∈ Metric.ball (1 + E) A ↔ 2 < A) := by
   have h2 : ‖(1 - E) - (1 + E)‖ = 2 := by
@@ -395,7 +402,7 @@ theorem rem_4_2_dist_of (E : ℂ) (hE : ‖E‖ = 1) (A : ℝ) :
   refine ⟨h2, ?_⟩
   rw [Metric.mem_ball, dist_eq_norm, h2]
 
-/-! ### The normalization (P025_body.tex:355-357) and the assembly -/
+/-! ### The normalization and the assembly -/
 
 theorem coeff_normalizeAt (P : ℂ[X]) (alpha : ℂ) (k : ℕ) :
     (normalizeAt P alpha).coeff k = (P.coeff 0)⁻¹ * (P.coeff k * alpha ^ k) := by
@@ -409,7 +416,7 @@ theorem norm_coeff_normalizeAt (P : ℂ[X]) {alpha : ℂ} (ha : ‖alpha‖ = 1)
     ‖(normalizeAt P alpha).coeff k‖ = ‖P.coeff k‖ / ‖P.coeff 0‖ := by
   rw [coeff_normalizeAt, norm_mul, norm_inv, norm_mul, norm_pow, ha, one_pow, mul_one, inv_mul_eq_div]
 
-/-- Row `thm_4_1_normalize` (P025_body.tex:355-357). -/
+/-- Theorem 4.1, Case 2 of the proof, the normalization. -/
 theorem thm_4_1_normalize_of (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (hdeg : P.natDegree ≤ n) (hmir : Mirror n P)
     (h0 : P.coeff 0 ≠ 0) :
     P.coeff n ≠ 0 ∧ P.natDegree = n ∧
@@ -467,7 +474,7 @@ theorem thm_4_1_normalize_of (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (hdeg : P.nat
       rwa [hQ0, norm_one] at this
     exact ⟨hQ0, hQn, hQdeg, hQmir, hQimg, hQA, hQ1⟩
 
-/-- From a disc in `P(𝔻)/a` back to a disc in `P(𝔻)` (P025_body.tex:356-357: "every radius by `1/|a_0|`"). -/
+/-- From a disc in `P(𝔻)/a` back to a disc in `P(𝔻)`. -/
 theorem ball_of_ball_div {S : Set ℂ} {a c : ℂ} {r : ℝ} (ha : a ≠ 0)
     (h : Metric.ball c r ⊆ (fun w => w / a) '' S) : Metric.ball (a * c) (r * ‖a‖) ⊆ S := by
   intro w hw
@@ -481,7 +488,7 @@ theorem ball_of_ball_div {S : Set ℂ} {a c : ℂ} {r : ℝ} (ha : a ≠ 0)
   have : v = w := (div_left_inj' ha).mp hve
   exact this ▸ hv
 
-/-- From a disc in `(P - w_0)(𝔻)` to a disc in `P(𝔻)` (P025_body.tex:384: "`P(𝔻) = S(𝔻) + w_*`"). -/
+/-- From a disc in `(P - w_0)(𝔻)` to a disc in `P(𝔻)`. -/
 theorem ball_of_ball_sub {P : ℂ[X]} {w0 c : ℂ} {r : ℝ} (h : Metric.ball c r ⊆ discImage (P - C w0)) :
     Metric.ball (c + w0) r ⊆ discImage P := by
   intro w hw
@@ -499,7 +506,7 @@ def SelOK (n : ℕ) (Q : ℂ[X]) : Prop :=
     (1 - Q.coeff (n - j) / conj (Q.coeff j) ∉ discImage Q →
       ∃ c : ℂ, Metric.ball c (coefMax n Q) ⊆ discImage Q)
 
-/-- Case 2 for the normalized polynomial (P025_body.tex:359-385), given the choice `SelOK`. -/
+/-- Case 2 for the normalized polynomial, given the choice `SelOK`. -/
 theorem normalized_cover (hPSD : HypPSD) {n : ℕ} (hn : 1 ≤ n) {Q : ℂ[X]} (hdeg : Q.natDegree ≤ n)
     (hmir : Mirror n Q) (h0 : Q.coeff 0 = 1) (hn1 : Q.coeff n = 1) (hsel : SelOK n Q) :
     ∃ c : ℂ, Metric.ball c (coefMax n Q) ⊆ discImage Q := by
@@ -543,7 +550,7 @@ theorem selOK_of_cov (hPSD : HypPSD)
   rw [hcoef] at hc
   exact ⟨_, ball_of_ball_sub hc⟩
 
-/-- Row `thm_4_1` (P025_body.tex:334-339), from `hPSD` and the circle case `hcov` (Corollary 3.5). -/
+/-- Theorem 4.1, from the positivity `hPSD` and the circle case `hcov` (Corollary 3.5). -/
 theorem thm_4_1_of (hPSD : HypPSD)
     (hcov : ∀ H : ℂ[X], 1 ≤ H.natDegree → ZerosOnCircle H →
       ∃ c : ℂ, Metric.ball c (coefMaxDeg H) ⊆ discImage H)
@@ -553,7 +560,7 @@ theorem thm_4_1_of (hPSD : HypPSD)
   obtain ⟨hQ0, hQn, hQdeg, hQmir, -, -, -⟩ := (thm_4_1_normalize_of n hn P hdeg hmir h0).2.2.2 alpha ha hpow
   exact selOK_of_cov hPSD hcov hn hQdeg hQmir hQ0 hQn
 
-/-- Row `rem_4_2_no_coef` (P025_body.tex:388-390): no circle-case input when `a_0 = 0` or `A ≤ 2|a_0|`. -/
+/-- Remark 4.2: the circle case is not needed when `a_0 = 0` or `A ≤ 2|a_0|`. -/
 theorem rem_4_2_no_coef_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (hdeg : P.natDegree ≤ n)
     (hnc : 0 < P.natDegree) (hmir : Mirror n P) (hsmall : P.coeff 0 = 0 ∨ coefMax n P ≤ 2 * ‖P.coeff 0‖) :
     ∃ c : ℂ, Metric.ball c (coefMax n P) ⊆ discImage P := by

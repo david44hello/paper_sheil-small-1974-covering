@@ -1,8 +1,15 @@
-/- Sheil/Proofs/ExCardioid.lean — proofs of the row fig2_cardioid of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Mathlib
-import Sheil.Defs.Basic
-import Sheil.Defs.Examples
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Mathlib
+public import Sheil.Defs.Basic
+public import Sheil.Defs.Examples
+
+/-!
+# Figure 2, left: the image under `(1 + z)^2`
+-/
+
+@[expose] public section
 
 namespace Sheil
 
@@ -98,7 +105,7 @@ theorem card_region :
       have hre' : 0 ≤ (-u).re := by simp only [Complex.neg_re]; linarith
       exact ⟨-u - 1, card_region_sup (-u) w hu' hre' h, by rw [← hu']; ring⟩
 
-/-- The row's form of the region, with `arg`. -/
+/-- The region in the form with `arg`. -/
 theorem card_region_arg :
     discImage polyCardioid = {w : ℂ | w ≠ 0 ∧ ‖w‖ < 2 + 2 * Real.cos (Complex.arg w)} := by
   rw [card_region]
@@ -269,7 +276,7 @@ theorem card_ball_max (c : ℂ) (r : ℝ) (hsub : Metric.ball c r ⊆ discImage 
   · rw [hre_eq]; norm_num
   · rw [him]; norm_num
 
-/-! ### The row -/
+/-! ### All facts together -/
 
 theorem fig2_cardioid_proved :
     (∀ ψ : ℝ, polyCardioid.eval (Complex.exp (ψ * Complex.I)) =
@@ -281,5 +288,3 @@ theorem fig2_cardioid_proved :
   ⟨card_circle, card_region_arg, card_zeros, card_maxMod, card_coefMaxDeg, card_ball_sub, card_ball_max⟩
 
 end Sheil
-
-#print axioms Sheil.fig2_cardioid_proved

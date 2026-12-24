@@ -1,41 +1,19 @@
-<!-- LIVE-LINKS-START -->
-**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-24-000239](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000239&version=1).**
+# Lean 4 formalization: Sheil-Small's (1974) covering problem has a positive answer
 
-All main theorems of the paper are proved, given cited theorems from the literature (listed below; zero custom Lean axioms).
+This folder proves Theorems 3.1 and 4.1 of the paper, the answer to the problem in its three forms, and Examples 5.1 and 5.2.
 
-| Check | What it tells the reader | Result |
-|---|---|---|
-| Lean 4 | every step of the proofs is correct | passed |
-| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
-| Comparator | the theorems that are proved are exactly the ones we state | passed |
-| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 24, 2026 |
+- **One hypothesis from the literature:** `CoefHalfMax`, the bound of the coefficients by half the maximum of |P(z)| for |z| = 1, for nonconstant polynomials with all zeros on the unit circle. Theorem 4.1 and the three forms of the answer use it. Theorem 3.1 and the examples do not.
 
-Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_sheil-small-1974-covering/
-<!-- LIVE-LINKS-END -->
+All proofs use only Lean's three standard axioms. The one file with open proofs is `RegistryChallenge.lean`. It states the seven compared theorems for an independent check with `lake comparator`. Start with [WHAT_TO_READ.md](WHAT_TO_READ.md). The scope of each statement is in `CLAIM_MAP.tsv` and [AUDIT_NOTES.md](AUDIT_NOTES.md).
 
-# Sheil-Small's (1974) covering problem has a positive answer — Lean 4 proof
+## How to check it
 
-The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_sheil-small-1974-covering).
-
-This folder is a Lean 4 proof of the paper's results.
-
-## Directions to Reproduce
-
-Install Git, Lean (https://lean-lang.org/install/), Python 3 and ripgrep, then run:
+Install Lean 4 with `elan` and run, in this folder:
 
 ```bash
-git clone --branch v3.20 --single-branch https://github.com/david44hello/paper_sheil-small-1974-covering.git
-cd paper_sheil-small-1974-covering/lean
-./check.sh
+./scripts/check.sh
 ```
 
-Its last lines look like:
+The script scans the sources, builds the library and `RegistrySolution`, and compares the axiom reports of the declarations in `CLAIM_MAP.tsv` with `AUDIT.md`. It does not build `RegistryChallenge`. The comparator checks that file separately.
 
-```
-FINAL GATE PASS: placeholders only as whole bodies of the 0 listed OPEN rows; statuses match the list.
-PASS (final): project builds; source policy passes; the only gaps are the listed OPEN rows.
-```
-
-The proof takes one published result as given: the coefficient bound of Theorem 3.4 (O'Hara and Rodriguez, Saff and Sheil-Small, Kristiansen), stated in Sheil/Cited/CoefHalfMax.lean; [AUDIT.md](AUDIT.md) and [AUDIT_NOTES.md](AUDIT_NOTES.md) show where it is used.
-
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`.

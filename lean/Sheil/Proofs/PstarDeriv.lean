@@ -1,6 +1,13 @@
-/- Sheil/Proofs/PstarDeriv.lean — proofs of the row lem_2_2_a_pstar of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Proofs.MaxPoint
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Proofs.MaxPoint
+
+/-!
+# Lemma 2.2(a) in the form `|H'(z)| ≤ |(H*)'(z)|`
+-/
+
+@[expose] public section
 
 namespace Sheil.Proofs
 
@@ -34,7 +41,5 @@ theorem lem_2_2_a_pstar_proved (n : ℕ) (H : ℂ[X]) (hdeg : H.natDegree ≤ n)
   rw [pstar_derivative_norm n H hdeg z hz]
   have h := lem_2_2_a_proved n H hdeg hD z hz
   simpa [norm_mul, hz] using h
-
-#print axioms lem_2_2_a_pstar_proved
 
 end Sheil.Proofs

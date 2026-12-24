@@ -1,34 +1,39 @@
-/- Sheil/Proofs/Rows.lean — proofs of the rows abs_M_two_A_iff, fig1_inclusions, abs_self_inversive, abs_zeros_conj_inv, abs_zeros_inv, abs_plus_minus and 9 more of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Proofs.Sec3
-import Sheil.Proofs.Sec4
-import Sheil.Proofs.Lemma21
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Proofs.Sec3
+public import Sheil.Proofs.Sec4
+public import Sheil.Proofs.Lemma21
+
+/-!
+# Consequences of Theorems 3.1 and 4.1
+
+Corollary 3.5, the classes of the abstract, and the rest of Remark 4.2. Theorems 3.1 and 4.1 are
+hypotheses here, so that this file does not depend on their proofs.
+-/
+
+@[expose] public section
 
 namespace Sheil
 
 open Polynomial ComplexConjugate
 open scoped ComplexOrder
 
-/-- The row `thm_3_1` (Theorem 3.1, P025_body.tex:258-262) as a hypothesis type. -/
+/-- The statement of Theorem 3.1 as a proposition. -/
 def Hyp31 : Prop :=
   ∀ (P : ℂ[X]), 1 ≤ P.natDegree → ZerosOnCircle P → ∀ ζ : ℂ, ‖ζ‖ = 1 → ‖P.eval ζ‖ = maxMod P →
     Metric.ball (P.eval ζ / 2) (maxMod P / 2) ⊆ discImage P ∧
     (∀ c : ℂ, ∀ r : ℝ, Metric.ball c r ⊆ discImage P → r ≤ maxMod P / 2) ∧
     ((∃ c : ℂ, Metric.ball c (coefMaxDeg P) ⊆ discImage P) ↔ 2 * coefMaxDeg P ≤ maxMod P)
 
-/-- The row `thm_4_1` (Theorem 4.1, P025_body.tex:334-339) as a hypothesis type. -/
+/-- The conclusion of Theorem 4.1 for all `n` and `P`, as a proposition. -/
 def HypThm41 : Prop :=
   ∀ (n : ℕ), 1 ≤ n → ∀ (P : ℂ[X]), P.natDegree ≤ n → 0 < P.natDegree → Mirror n P →
     ∃ c : ℂ, Metric.ball c (coefMax n P) ⊆ discImage P
 
-/-- The statement of Theorem 3.4 (P025_body.tex:308-311, the cited coefficient bound) as a hypothesis type; it is the
-type of `Sheil.Cited.coef_half_max` with `ZerosOnCircle` and `maxMod` unfolded (definitionally equal). -/
-def HypCoef : Prop :=
-  ∀ (P : ℂ[X]), 1 ≤ P.natDegree → ZerosOnCircle P → ∀ k ≤ P.natDegree, ‖P.coeff k‖ ≤ maxMod P / 2
+/-! ### `M ≥ 2A` in terms of the coefficients -/
 
-/-! ### `M ≥ 2A` in coefficient form (abstract, P025_body.tex:21-22) -/
-
-/-- Row `abs_M_two_A_iff`. -/
+/-- `M(P) ≥ 2 A(P)` if and only if `|a_k| ≤ M(P)/2` for every `k`. -/
 theorem abs_M_two_A_iff_proved (P : ℂ[X]) :
     2 * coefMaxDeg P ≤ maxMod P ↔ ∀ k ≤ P.natDegree, ‖P.coeff k‖ ≤ maxMod P / 2 := by
   have h1 : 2 * coefMaxDeg P ≤ maxMod P ↔ coefMaxDeg P ≤ maxMod P / 2 := by
@@ -38,9 +43,9 @@ theorem abs_M_two_A_iff_proved (P : ℂ[X]) :
   rw [Finset.sup'_le_iff]
   simp only [Finset.mem_range, Nat.lt_succ_iff]
 
-/-! ### The classes satisfy (eq:mirror) (Figure 1, Lemma 2.1) -/
+/-! ### The classes satisfy condition (4) (Lemma 2.1) -/
 
-/-- A self-inversive polynomial satisfies (eq:mirror) with `n = deg P`. -/
+/-- A self-inversive polynomial satisfies condition (4) with `n = deg P`. -/
 theorem mirror_of_selfInversive {P : ℂ[X]} (hP : SelfInversive P) : Mirror P.natDegree P := by
   obtain ⟨-, lam, hlam, hst⟩ := hP
   intro k hk
@@ -50,14 +55,14 @@ theorem mirror_of_selfInversive {P : ℂ[X]} (hP : SelfInversive P) : Mirror P.n
   rw [norm_mul, hlam, one_mul] at h2
   simpa using h2.symm
 
-/-- A polynomial with `a_{n-k} = ±a_k` satisfies (eq:mirror). -/
+/-- A polynomial with `a_{n-k} = ±a_k` satisfies condition (4). -/
 theorem mirror_of_plusMinus {n : ℕ} {P : ℂ[X]} (hP : PlusMinusPalindromic n P) : Mirror n P := by
   obtain ⟨eps, heps, h⟩ := hP
   have he : ‖eps‖ = 1 := by rcases heps with rfl | rfl <;> simp
   intro k hk
   rw [h k hk, norm_mul, he, one_mul]
 
-/-- Row `fig1_inclusions`. -/
+/-- The inclusions of the classes (Lemma 2.1 and Figure 1). -/
 theorem fig1_inclusions_proved :
     (∀ P : ℂ[X], SelfInversive P → Mirror P.natDegree P) ∧
     (∀ P : ℂ[X], PlusMinusPalindromic P.natDegree P → Mirror P.natDegree P) ∧
@@ -71,33 +76,33 @@ theorem abs_of_mirror (hthm : HypThm41) (P : ℂ[X]) (h1 : 1 ≤ P.natDegree) (h
     ∃ c : ℂ, Metric.ball c (coefMaxDeg P) ⊆ discImage P :=
   hthm P.natDegree h1 P le_rfl (by omega) hmir
 
-/-- Row `abs_self_inversive`. -/
+/-- The covering statement for self-inversive polynomials, from Theorem 4.1. -/
 theorem abs_self_inversive_of (hthm : HypThm41) (P : ℂ[X]) (hP : SelfInversive P) :
     ∃ c : ℂ, Metric.ball c (coefMaxDeg P) ⊆ discImage P :=
   abs_of_mirror hthm P hP.1 (mirror_of_selfInversive hP)
 
-/-- Row `abs_zeros_conj_inv`. -/
+/-- The covering statement for zeros symmetric under `ζ ↦ 1/ζ̄`, from Theorem 4.1. -/
 theorem abs_zeros_conj_inv_of (hthm : HypThm41) (P : ℂ[X]) (hdeg : 1 ≤ P.natDegree) (h0 : P.eval 0 ≠ 0)
     (hsym : ZerosSymmConjInv P) : ∃ c : ℂ, Metric.ball c (coefMaxDeg P) ⊆ discImage P :=
   abs_of_mirror hthm P hdeg (lem_2_1_mirror_proved P.natDegree P rfl h0 (Or.inl hsym))
 
-/-- Row `abs_zeros_inv`. -/
+/-- The covering statement for zeros symmetric under `ζ ↦ 1/ζ`, from Theorem 4.1. -/
 theorem abs_zeros_inv_of (hthm : HypThm41) (P : ℂ[X]) (hdeg : 1 ≤ P.natDegree) (h0 : P.eval 0 ≠ 0)
     (hsym : ZerosSymmInv P) : ∃ c : ℂ, Metric.ball c (coefMaxDeg P) ⊆ discImage P :=
   abs_of_mirror hthm P hdeg (lem_2_1_mirror_proved P.natDegree P rfl h0 (Or.inr hsym))
 
-/-- Row `abs_plus_minus`. -/
+/-- The covering statement for `a_{n-k} = ±a_k`, from Theorem 4.1. -/
 theorem abs_plus_minus_of (hthm : HypThm41) (P : ℂ[X]) (hdeg : 1 ≤ P.natDegree)
     (hP : PlusMinusPalindromic P.natDegree P) : ∃ c : ℂ, Metric.ball c (coefMaxDeg P) ⊆ discImage P :=
   abs_of_mirror hthm P hdeg (mirror_of_plusMinus hP)
 
-/-! ### The normalization `λ = 1` (P025_body.tex:48-49) -/
+/-! ### The normalization `λ = 1` (Section 1) -/
 
 theorem conj_mul_self_of_norm_one {mu : ℂ} (hmu : ‖mu‖ = 1) : conj mu * mu = 1 := by
   rw [Complex.conj_mul', hmu]
   simp
 
-/-- Row `intro_normalize_lambda`. -/
+/-- `P* = λP` with `|λ| = 1` for some `λ` if and only if `(μP)* = μP` for some `|μ| = 1`. -/
 theorem intro_normalize_lambda_proved (n : ℕ) (P : ℂ[X]) :
     (∃ lam : ℂ, ‖lam‖ = 1 ∧ pstar n P = C lam * P) ↔
       ∃ mu : ℂ, ‖mu‖ = 1 ∧ pstar n (C mu * P) = C mu * P := by
@@ -124,9 +129,9 @@ theorem intro_normalize_lambda_proved (n : ℕ) (P : ℂ[X]) :
       _ = C mu * (C mu * P) := by rw [hst]
       _ = C (mu ^ 2) * P := by rw [← mul_assoc, ← C_mul, sq]
 
-/-! ### `P(𝔻)` is a domain (abstract, P025_body.tex:15-16) -/
+/-! ### `P(𝔻)` is a domain -/
 
-/-- Row `abs_domain`: open (open mapping theorem) and connected (continuous image of the disc). -/
+/-- `P(𝔻)` is open (open mapping theorem) and connected (continuous image of the disc). -/
 theorem abs_domain_proved (P : ℂ[X]) (hnc : 0 < P.natDegree) :
     IsOpen (discImage P) ∧ IsConnected (discImage P) := by
   have hconn : IsConnected unitDisc :=
@@ -154,19 +159,18 @@ theorem cov_iff_coef (h31 : Hyp31) (P : ℂ[X]) (hdeg : 1 ≤ P.natDegree) (hz :
   obtain ⟨ζ, hζ, hM⟩ := Proofs.exists_max_circle_proved P
   exact (h31 P hdeg hz ζ hζ hM).2.2.trans (abs_M_two_A_iff_proved P)
 
-/-- Row `cor_3_5` (P025_body.tex:321-323): Theorem 3.1 with Theorem 3.4, the cited result taken as the hypothesis
-`hcoef`; Statements passes Sheil.Cited.coef_half_max. -/
-theorem cor_3_5_of (h31 : Hyp31) (hcoef : HypCoef) (P : ℂ[X]) (hdeg : 1 ≤ P.natDegree) (hz : ZerosOnCircle P) :
+/-- Corollary 3.5: Theorem 3.1 with the published coefficient bound of Theorem 3.4 (the hypothesis `hCoef`). -/
+theorem cor_3_5_of (hCoef : CoefHalfMax) (h31 : Hyp31) (P : ℂ[X]) (hdeg : 1 ≤ P.natDegree) (hz : ZerosOnCircle P) :
     ∃ c : ℂ, Metric.ball c (coefMaxDeg P) ⊆ discImage P :=
-  (cov_iff_coef h31 P hdeg hz).mpr (hcoef P hdeg hz)
+  (cov_iff_coef h31 P hdeg hz).mpr (hCoef P hdeg hz)
 
-/-- Row `intro_covering_implies_coef` (P025_body.tex:127-129): no cited input. -/
+/-- The covering statement implies the coefficient bound of Theorem 3.4, by Theorem 3.1. -/
 theorem intro_covering_implies_coef_of (h31 : Hyp31)
     (hcov : ∀ Q : ℂ[X], 1 ≤ Q.natDegree → ZerosOnCircle Q → ∃ c : ℂ, Metric.ball c (coefMaxDeg Q) ⊆ discImage Q) :
     ∀ P : ℂ[X], 1 ≤ P.natDegree → ZerosOnCircle P → ∀ k ≤ P.natDegree, ‖P.coeff k‖ ≤ maxMod P / 2 :=
   fun P hdeg hz => (cov_iff_coef h31 P hdeg hz).mp (hcov P hdeg hz)
 
-/-- Row `rem_4_2_equiv` (P025_body.tex:393-395): no cited input. -/
+/-- Remark 4.2: the equivalence of the covering statement and the coefficient bound. -/
 theorem rem_4_2_equiv_of (h31 : Hyp31) (P : ℂ[X]) (hdeg : 1 ≤ P.natDegree) (hz : ZerosOnCircle P) :
     ((∃ c : ℂ, Metric.ball c (coefMaxDeg P) ⊆ discImage P) ↔
       ∀ k ≤ P.natDegree, ‖P.coeff k‖ ≤ maxMod P / 2) ∧
@@ -179,7 +183,7 @@ theorem rem_4_2_equiv_of (h31 : Hyp31) (P : ℂ[X]) (hdeg : 1 ≤ P.natDegree) (
   · exact hmid k h2
   · exact hoff k hk h2
 
-/-! ### Remark 4.2: `[OR74, Theorem 3]` (`k ≠ n/2`) suffices when `A` is attained off the middle -/
+/-! ### Remark 4.2: the coefficient bound for `k ≠ n/2` suffices when `A` is attained off the middle -/
 
 /-- The normalized step: `SelOK` for `Q` from a maximal index `j` with `2j ≠ n` and the bound for `k ≠ n/2`. -/
 theorem selOK_of_off_middle (hPSD : HypPSD) (h31 : Hyp31)
@@ -213,8 +217,8 @@ theorem selOK_of_off_middle (hPSD : HypPSD) (h31 : Hyp31)
   rw [hcoef] at hc
   exact ⟨_, ball_of_ball_sub hc⟩
 
-/-- Row `rem_4_2_off_middle` (P025_body.tex:391-392): no cited input; the hypothesis `hOR` is [OR74, Thm 3]
-(or [SS74, Thm 3]: the same bound for `k ≠ n/2`). -/
+/-- Remark 4.2, `A` attained at an index `j ≠ n/2`. The hypothesis `hOR` is the coefficient bound for `k ≠ n/2`
+(Theorem 3 of O'Hara and Rodriguez, Theorem 3 of Saff and Sheil-Small). -/
 theorem rem_4_2_off_middle_of (hPSD : HypPSD) (h31 : Hyp31)
     (hOR : ∀ Q : ℂ[X], 1 ≤ Q.natDegree → ZerosOnCircle Q →
       ∀ k ≤ Q.natDegree, 2 * k ≠ Q.natDegree → ‖Q.coeff k‖ ≤ maxMod Q / 2)
@@ -242,7 +246,7 @@ theorem exists_off_middle {n : ℕ} {P : ℂ[X]}
     exact ⟨k, hk, by omega, le_antisymm (le_coefMax P hk) hge⟩
   · exact ⟨k0, hk0, h2, hA⟩
 
-/-- Row `rem_4_2_middle_only` (P025_body.tex:392-393): no cited input. -/
+/-- Remark 4.2: the first two conditions under which the middle case is used. -/
 theorem rem_4_2_middle_only_of (hPSD : HypPSD) (h31 : Hyp31)
     (hOR : ∀ Q : ℂ[X], 1 ≤ Q.natDegree → ZerosOnCircle Q →
       ∀ k ≤ Q.natDegree, 2 * k ≠ Q.natDegree → ‖Q.coeff k‖ ≤ maxMod Q / 2)
@@ -251,7 +255,7 @@ theorem rem_4_2_middle_only_of (hPSD : HypPSD) (h31 : Hyp31)
     ∃ c : ℂ, Metric.ball c (coefMax n P) ⊆ discImage P :=
   rem_4_2_off_middle_of hPSD h31 hOR n hn P hdeg hnc hmir (exists_off_middle hnot)
 
-/-! ### Remark 4.2: the four conditions under which the middle case is used (P025_body.tex:392-393) -/
+/-! ### Remark 4.2: the four conditions under which the middle case is used -/
 
 /-- The middle coefficient is the maximum when it is strictly larger than every other one. -/
 theorem coefMax_eq_middle {n : ℕ} {P : ℂ[X]}
@@ -265,11 +269,10 @@ theorem coefMax_eq_middle {n : ℕ} {P : ℂ[X]}
     · exact (hstrict k hk hkm).le
   · exact le_coefMax P (Nat.div_le_self n 2)
 
-/-- Row `rem_4_2_middle_used_only` (P025_body.tex:392-393): "the middle case of Theorem 3.4 ... is used only when `n`
-is even, `|a_{n/2}|` is strictly larger than every other `|a_k|` and than `2|a_0|`, and `w_*` is omitted": unless all
-four hold, Theorem 4.1 follows from the bound for `k ≠ n/2` alone (hypothesis `hOR`). `w_*` is the point `1 - E` of
-the normalized `Q = P(αz)/a_0` with `j = n/2` (`E = q_{n-j}/conj(q_j)`); "`w_*` is omitted" is stated for every
-admissible `α` (and needs `a_0 ≠ 0`: there is no `w_*` in Case 1). No cited input. -/
+/-- Remark 4.2: unless `n` is even, `|a_{n/2}|` is strictly larger than every other `|a_k|` and than `2|a_0|`, and `w_*`
+is omitted, Theorem 4.1 follows from the bound for `k ≠ n/2` alone (the hypothesis `hOR`). `w_*` is the point `1 - E` of
+the normalized `Q = P(αz)/a_0` with `j = n/2` (`E = q_{n-j}/conj(q_j)`), and "`w_*` is omitted" is stated for every
+admissible `α` (and needs `a_0 ≠ 0`: there is no `w_*` in Case 1). -/
 theorem rem_4_2_middle_used_only_of (hPSD : HypPSD) (h31 : Hyp31)
     (hOR : ∀ Q : ℂ[X], 1 ≤ Q.natDegree → ZerosOnCircle Q →
       ∀ k ≤ Q.natDegree, 2 * k ≠ Q.natDegree → ‖Q.coeff k‖ ≤ maxMod Q / 2)
@@ -314,11 +317,10 @@ theorem rem_4_2_middle_used_only_of (hPSD : HypPSD) (h31 : Hyp31)
   rw [div_mul_cancel₀ _ hpos.ne'] at this
   exact ⟨_, this⟩
 
-/-! ### The idea of the proof: `D(1,1) ⊆ P(𝔻)` for every `A` (P025_body.tex:140-141) -/
+/-! ### The idea of the proof: `D(1,1) ⊆ P(𝔻)` for every `A` -/
 
-/-- Row `sketch_disc_one` (P025_body.tex:140-141: "the diagonal entries `K_jj` all equal `|1-w|^2-1 ≥ 0`, so
-`|1-w| ≥ 1`, which gives `D(1,1) ⊂ P(𝔻)`"): with `a_0 = a_n = 1`, every omitted `w` has `|1-w|^2 - 1 ≥ 0` and
-`|1-w| ≥ 1`, and `D(1,1) ⊆ P(𝔻)` for EVERY `A` (one step from the second clause of `thm_4_1_case2_diag`). -/
+/-- The idea of the proof in Section 1: with `a_0 = a_n = 1`, every omitted `w` has `|1-w|^2 - 1 ≥ 0` and
+`|1-w| ≥ 1`, and `D(1,1) ⊆ P(𝔻)` for every `A`. -/
 theorem sketch_disc_one_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X]) (hdeg : P.natDegree ≤ n)
     (hmir : Mirror n P) (h0 : P.coeff 0 = 1) (hn1 : P.coeff n = 1) :
     (∀ w ∉ discImage P, 0 ≤ ‖1 - w‖ ^ 2 - 1 ∧ 1 ≤ ‖1 - w‖) ∧ Metric.ball 1 1 ⊆ discImage P := by
@@ -331,19 +333,5 @@ theorem sketch_disc_one_of (hPSD : HypPSD) (n : ℕ) (hn : 1 ≤ n) (P : ℂ[X])
     have h1 := homit w hcon
     rw [Metric.mem_ball, dist_eq_norm] at hw
     linarith
-
-/-! Axiom census of this file (run by the compile log). -/
-#print axioms abs_M_two_A_iff_proved
-#print axioms fig1_inclusions_proved
-#print axioms abs_self_inversive_of
-#print axioms intro_normalize_lambda_proved
-#print axioms abs_domain_proved
-#print axioms cor_3_5_of
-#print axioms intro_covering_implies_coef_of
-#print axioms rem_4_2_equiv_of
-#print axioms rem_4_2_off_middle_of
-#print axioms rem_4_2_middle_only_of
-#print axioms sketch_disc_one_of
-#print axioms rem_4_2_middle_used_only_of
 
 end Sheil

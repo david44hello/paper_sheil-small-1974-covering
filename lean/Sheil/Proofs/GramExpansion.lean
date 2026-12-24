@@ -1,6 +1,13 @@
-/- Sheil/Proofs/GramExpansion.lean — lemmas used by the proofs.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Proofs.Lemma22
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Proofs.Lemma22
+
+/-!
+# The expansion of the Schur-Cohn form in Lemma 2.2(b)
+-/
+
+@[expose] public section
 
 namespace Sheil.Proofs
 
@@ -18,9 +25,6 @@ lemma natDegree_one_sub_C_mul_X_le (a : ℂ) : (1 - C a * X).natDegree ≤ 1 :=
   (natDegree_sub_le _ _).trans
     (max_le (by rw [natDegree_one]; exact Nat.zero_le 1) (natDegree_C_mul_le a X |>.trans natDegree_X_le))
 
-/- The three steps below are separate term-mode lemmas on purpose: a single tactic proof
-(`unfold` + `natDegree_prod_le` + `calc`) elaborated but was rejected by the kernel with
-"declaration has metavariables" (logs gram_expansion_01/02). -/
 lemma gramReversedProd_natDegree_le_sum {n : ℕ} (beta : Fin n → ℂ) :
     (gramReversedProd beta).natDegree ≤ ∑ l : Fin n, (1 - C (conj (beta l)) * X).natDegree :=
   natDegree_prod_le Finset.univ (fun l => 1 - C (conj (beta l)) * X)
@@ -91,7 +95,5 @@ theorem factor_gram_expansion (n : ℕ) (beta : Fin n → ℂ)
         ((∏ i : Fin n, (1 - conj (beta i.succ) * z)) *
             conj (∏ i : Fin n, (1 - conj (beta i.succ) * eta))) * hone +
           ((z - beta 0) * (conj eta - conj (beta 0))) * htail
-
-#print axioms factor_gram_expansion
 
 end Sheil.Proofs

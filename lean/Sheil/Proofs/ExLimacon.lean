@@ -1,9 +1,16 @@
-/- Sheil/Proofs/ExLimacon.lean — proofs of the row fig2_limacon of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Mathlib
-import Sheil.Defs.Basic
-import Sheil.Defs.Examples
-import Sheil.Proofs.Sec4
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Mathlib
+public import Sheil.Defs.Basic
+public import Sheil.Defs.Examples
+public import Sheil.Proofs.Sec4
+
+/-!
+# Figure 2, right: the image under `1 + 4z + z^2`
+-/
+
+@[expose] public section
 
 namespace Sheil
 
@@ -194,7 +201,7 @@ theorem lim_sup (w : ℂ) (h : w = 0 ∨ ‖w‖ ^ 2 < 4 * ‖w‖ + 2 * w.re) :
     exact lim_poly_re_zero _ hk
   · exact lim_finish v w hv hpos (key v hv)
 
-/-- (2) KEY: the image as an arg-free region. -/
+/-- (2) The image as an arg-free region. -/
 theorem lim_region : discImage polyFour = {w : ℂ | w = 0 ∨ ‖w‖ ^ 2 < 4 * ‖w‖ + 2 * w.re} := by
   ext w
   simp only [Set.mem_ofPred_eq]
@@ -264,7 +271,7 @@ theorem lim_maxRadius (c : ℂ) (r : ℝ) (h : Metric.ball c r ⊆ discImage pol
   rw [Complex.sub_re, Complex.ofReal_re] at hm'
   linarith
 
-/-- Row `fig2_limacon` (Figure 2): the limaçon `1 + 4z + z^2`. -/
+/-- The facts on `1 + 4z + z^2` in Figure 2, without the grey disc. -/
 theorem fig2_limacon_proved :
     (∀ ψ : ℝ, polyFour.eval (Complex.exp (ψ * Complex.I)) =
       ((4 + 2 * Real.cos ψ : ℝ) : ℂ) * Complex.exp (ψ * Complex.I)) ∧
@@ -278,5 +285,3 @@ theorem fig2_limacon_proved :
   exact lim_arg_iff w
 
 end Sheil
-
-#print axioms Sheil.fig2_limacon_proved

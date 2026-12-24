@@ -12,9 +12,13 @@
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_sheil-small-1974-covering/tree/v3.20/lean (checked with `lake comparator` using `nanoda` 0.4.32). 47 of 55 checked statements are proved unconditionally (Lemmas 2.1, 2.2, and 3.2, Theorem 3.1, Proposition 3.3, Examples 5.1 and 5.2, Remark 4.2 in part as implications from the bound for k ≠ n/2, Figure 2, the note after Theorem 3.4, the steps in the proof of Theorem 4.1 that do not use Theorem 3.4, and single claims of the introduction, with one example no longer printed), and 8 (Theorem 4.1 and its cases for self-inversive polynomials and for zeros symmetric under taking reciprocals, Corollary 3.5, the polynomial of Figure 1, and Theorem 3.4 which only restates the axiom) are proved using 1 explicitly declared cited axiom (the bound of O'Hara, Rodriguez, Saff, Sheil-Small, and Kristiansen in Theorem 3.4, not formalized in Lean). All expanded-edition additions beyond Sections 2–5 (the ray description of the image of a self-inversive polynomial, the two additional examples, and the trigonometric form of the middle case) are not formalized as stated.
+Lean 4 source: https://github.com/david44hello/paper_sheil-small-1974-covering/tree/main/lean (the main theorems are checked with lake comparator using nanoda 0.4.32). Theorem 3.1, Theorem 4.1, the answer to Sheil-Small's problem in its three forms (for self-inversive polynomials, for zeros symmetric with respect to the unit circle, and for zeros symmetric under z → 1/z, as the problem is printed), and Examples 5.1 and 5.2 are proved in Lean. Theorem 4.1 and the three forms of the answer take one published theorem as a hypothesis, Theorem 3.4 of the paper: if all zeros of a nonconstant polynomial lie on the unit circle, each coefficient has modulus at most M/2 (O'Hara and Rodriguez 1974, Saff and Sheil-Small 1974, Kristiansen 1979 and 1980). Theorem 3.1 and the two examples assume no result of the literature. Both forms with symmetric zeros assume P(0) ≠ 0, as Lemma 2.1 of the paper does; the problem as printed does not say it. In Example 5.2 Lean proves that P has a zero in the disc, not where. Also proved in Lean, but not among the compared theorems, are Lemmas 2.1, 2.2 and 3.2, Proposition 3.3, Corollary 3.5 (given Theorem 3.4), and Remark 4.2, in part as implications from the bound for k ≠ n/2. Not formalized, besides smaller remarks: Theorem 3.4 itself, the figures, and the expanded edition of the paper.
 
-The files in [`lean/`](lean/) on `main` have the same code as at tag `v3.20`; only the license header is new.
+Theorem numbers as in version 5 of the paper.
+
+Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000239&version=1
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_sheil-small-1974-covering/
 
 ## What is in this repository
 

@@ -1,7 +1,14 @@
-/- Sheil/Proofs/Fig1Example.lean — proofs of the row fig1_example of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Defs.Examples
-import Sheil.Proofs.Rows
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Defs.Examples
+public import Sheil.Proofs.Rows
+
+/-!
+# Figure 1: the polynomial `1 + z + 5z^2 + z^3 + z^4`
+-/
+
+@[expose] public section
 
 namespace Sheil
 
@@ -68,14 +75,12 @@ theorem five_zero_off_circle (z : ℂ) (hz : polyFive.IsRoot z) : ‖z‖ ≠ 1 
   rw [hmiddle, norm_neg] at hleft
   linarith
 
-/-- Row `fig1_example`; the disc comes from Theorem 4.1 (the hypothesis `hthm`). -/
+/-- The facts of Figure 1. The disc comes from Theorem 4.1 (the hypothesis `hthm`). -/
 theorem fig1_example_of (hthm : HypThm41) :
     SelfInversive polyFive ∧ coefMaxDeg polyFive = 5 ∧ (∀ z : ℂ, polyFive.IsRoot z → ‖z‖ ≠ 1) ∧
       ∃ c : ℂ, Metric.ball c 5 ⊆ discImage polyFive := by
   refine ⟨five_selfInversive, five_coefMaxDeg, five_zero_off_circle, ?_⟩
   have hdisc := abs_self_inversive_of hthm polyFive five_selfInversive
   rwa [five_coefMaxDeg] at hdisc
-
-#print axioms fig1_example_of
 
 end Sheil

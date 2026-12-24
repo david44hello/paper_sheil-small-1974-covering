@@ -1,7 +1,14 @@
-/- Sheil/Proofs/ExSmall.lean — proofs of the rows intro_ex_three_i, intro_ex_four, fig1_regions, ex_5_1 of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Defs.Examples
-import Sheil.Proofs.Sec4
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Defs.Examples
+public import Sheil.Proofs.Sec4
+
+/-!
+# Proof of Example 5.1 and of the small examples of Section 1
+-/
+
+@[expose] public section
 
 namespace Sheil
 
@@ -42,7 +49,7 @@ theorem exs_coefMax_two (P : ℂ[X]) {A : ℝ} (h0 : ‖P.coeff 0‖ ≤ A) (h1 
     · exact h2
   · rcases hA with h | h | h <;> rw [← h] <;> exact le_coefMax P (by norm_num)
 
-/-! ### `1 + 3iz + z^2` (P025_body.tex:106-108) -/
+/-! ### `1 + 3iz + z^2` (Section 1) -/
 
 theorem exs_threeI_coeff0 : polyThreeI.coeff 0 = 1 := by simp [polyThreeI, coeff_one, coeff_X, coeff_X_pow]
 theorem exs_threeI_coeff1 : polyThreeI.coeff 1 = 3 * Complex.I := by
@@ -71,12 +78,12 @@ theorem exs_threeI_not_si : ¬ SelfInversive polyThreeI := by
   simp at this
   norm_num at this
 
-/-- Row `intro_ex_three_i`. -/
+/-- `1 + 3iz + z^2` satisfies `a_{n-k} = ±a_k` but is not self-inversive. -/
 theorem intro_ex_three_i_proved :
     polyThreeI.natDegree = 2 ∧ PlusMinusPalindromic 2 polyThreeI ∧ ¬ SelfInversive polyThreeI :=
   ⟨exs_threeI_natDegree, exs_threeI_pm, exs_threeI_not_si⟩
 
-/-! ### `1 + 4z + z^2` (P025_body.tex:129-131) -/
+/-! ### `1 + 4z + z^2` (Section 1) -/
 
 theorem exs_four_coeff0 : polyFour.coeff 0 = 1 := by simp [polyFour, coeff_one, coeff_X, coeff_X_pow]
 theorem exs_four_coeff1 : polyFour.coeff 1 = 4 := by simp [polyFour, coeff_one, coeff_X, coeff_X_pow, coeff_C_mul]
@@ -115,7 +122,7 @@ theorem exs_four_coefMaxDeg : coefMaxDeg polyFour = 4 := by
   rw [exs_four_natDegree]
   apply exs_coefMax_two <;> simp [exs_four_coeff0, exs_four_coeff1, exs_four_coeff2]
 
-/-- Row `intro_ex_four`. -/
+/-- `1 + 4z + z^2` is self-inversive with `M/2 = 3` and `A = 4`. -/
 theorem intro_ex_four_proved :
     SelfInversive polyFour ∧ maxMod polyFour / 2 = 3 ∧ coefMaxDeg polyFour = 4 :=
   ⟨exs_four_si, by rw [exs_four_maxMod]; norm_num, exs_four_coefMaxDeg⟩
@@ -137,7 +144,7 @@ theorem exs_four_not_circle : ¬ ZerosOnCircle polyFour := by
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_neg (by linarith)] at this
   linarith
 
-/-! ### The other witnesses of the retired row `fig1_regions` -/
+/-! ### The other polynomials that separate the classes -/
 
 theorem exs_sq_coeff0 : polyOnePlusSq.coeff 0 = 1 := by simp [polyOnePlusSq, coeff_one, coeff_X_pow]
 theorem exs_sq_coeff1 : polyOnePlusSq.coeff 1 = 0 := by simp [polyOnePlusSq, coeff_one, coeff_X_pow]
@@ -243,7 +250,7 @@ theorem exs_mo_facts :
     · have := congrArg Complex.im h0
       simp at this
 
-/-- Row `fig1_regions`. -/
+/-- Polynomials that separate the classes. -/
 theorem fig1_regions_proved :
     (SelfInversive polyOnePlusSq ∧ PlusMinusPalindromic 2 polyOnePlusSq ∧ ZerosOnCircle polyOnePlusSq) ∧
     (polyXSubI.natDegree = 1 ∧ ZerosOnCircle polyXSubI ∧ ¬ PlusMinusPalindromic 1 polyXSubI) ∧
@@ -255,7 +262,7 @@ theorem fig1_regions_proved :
   ⟨exs_sq_facts, exs_xsubi_facts, ⟨exs_four_si, exs_four_pm, exs_four_not_circle⟩, exs_sio_facts,
     ⟨exs_threeI_pm, exs_threeI_not_si⟩, exs_mo_facts⟩
 
-/-! ### Example 5.1: `1 + z^n` (P025_body.tex:433-436) -/
+/-! ### Example 5.1: `1 + z^n` -/
 
 theorem exs_pow_coeff (n k : ℕ) :
     (polyOnePlusPow n).coeff k = (if k = 0 then 1 else 0) + (if k = n then 1 else 0) := by
@@ -291,7 +298,7 @@ theorem exs_not_both {c : ℂ} (h1 : c + 1 ∈ Metric.ball (1 : ℂ) 1) (h2 : c 
   have e1 : ‖c‖ < 1 := by simpa using h1
   linarith
 
-/-- Row `ex_5_1`. -/
+/-- Example 5.1. -/
 theorem ex_5_1_proved (n : ℕ) (hn : 1 ≤ n) :
     Mirror n (polyOnePlusPow n) ∧ (polyOnePlusPow n).natDegree = n ∧ coefMaxDeg (polyOnePlusPow n) = 1 ∧
     discImage (polyOnePlusPow n) = Metric.ball 1 1 ∧
@@ -328,10 +335,5 @@ theorem ex_5_1_proved (n : ℕ) (hn : 1 ≤ n) :
   · rw [exs_pow_image hn] at h
     refine exs_not_both (c := c) (h (a := c + 1) ?_) (h (a := c - 1) ?_) <;>
       rw [Metric.mem_closedBall, dist_eq_norm] <;> simp
-
-#print axioms intro_ex_three_i_proved
-#print axioms intro_ex_four_proved
-#print axioms fig1_regions_proved
-#print axioms ex_5_1_proved
 
 end Sheil

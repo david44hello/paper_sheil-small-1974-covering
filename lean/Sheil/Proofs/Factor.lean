@@ -1,6 +1,13 @@
-/- Sheil/Proofs/Factor.lean — proofs of the row lem_2_2_factor of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Proofs.Basic
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Proofs.Basic
+
+/-!
+# Proof of Eq. (1), the factorization in Lemma 2.2
+-/
+
+@[expose] public section
 
 namespace Sheil.Proofs
 

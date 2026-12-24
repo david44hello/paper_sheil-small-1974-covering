@@ -1,6 +1,15 @@
-/- Sheil/Proofs/Basic.lean — lemmas used by the proofs.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Defs.Basic
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Defs.Basic
+
+/-!
+# Tools
+
+The `2 × 2` minor of a positive semidefinite matrix, and the coefficients of `P*`.
+-/
+
+@[expose] public section
 
 namespace Sheil
 
@@ -34,7 +43,7 @@ theorem psd_minor {n : ℕ} {K : Matrix (Fin n) (Fin n) ℂ} (hK : K.PosSemidef)
     rw [Complex.sq_norm, Complex.normSq_apply]
   nlinarith [hn]
 
-/-- The coefficients of `P*` (P025_body.tex:43, 163). -/
+/-- The coefficients of `P*`. -/
 theorem coeff_pstar (n : ℕ) (H : ℂ[X]) (k : ℕ) :
     (pstar n H).coeff k = if k ≤ n then conj (H.coeff (n - k)) else 0 := by
   unfold pstar

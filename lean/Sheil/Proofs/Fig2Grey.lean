@@ -1,8 +1,15 @@
-/- Sheil/Proofs/Fig2Grey.lean — proofs of the rows fig2_grey_disc, fig2_limacon_full of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Proofs.ExSmall
-import Sheil.Proofs.ExLimacon
-import Sheil.Proofs.MaxPoint
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Proofs.ExSmall
+public import Sheil.Proofs.ExLimacon
+public import Sheil.Proofs.MaxPoint
+
+/-!
+# Figure 2, right: the grey disc `D(3,3)`
+-/
+
+@[expose] public section
 
 namespace Sheil
 
@@ -24,7 +31,7 @@ theorem fig2_grey_disc_proved :
   refine ⟨hM, ?_⟩
   convert hball using 2 <;> norm_num
 
-/-- Row `fig2_limacon` (Figure 2, right): the limaçon facts of ExLimacon.lean and the grey disc. -/
+/-- Figure 2, right: the facts on the limaçon and the grey disc. -/
 theorem fig2_limacon_full_proved :
     (∀ ψ : ℝ, polyFour.eval (Complex.exp (ψ * Complex.I)) =
       ((4 + 2 * Real.cos ψ : ℝ) : ℂ) * Complex.exp (ψ * Complex.I)) ∧
@@ -35,7 +42,5 @@ theorem fig2_limacon_full_proved :
     maxMod polyFour = 6 ∧ Metric.ball 3 3 ⊆ discImage polyFour := by
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := fig2_limacon_proved
   exact ⟨h1, h2, h3, h4, h5, h6, fig2_grey_disc_proved⟩
-
-#print axioms fig2_limacon_full_proved
 
 end Sheil

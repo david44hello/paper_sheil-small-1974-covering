@@ -1,6 +1,13 @@
-/- Sheil/Proofs/SchurIdentity.lean — proofs of the row schurCohn_unique of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Defs.Basic
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Defs.Basic
+
+/-!
+# The Schur-Cohn matrix is the coefficient matrix of `K(z, η)`
+-/
+
+@[expose] public section
 
 namespace Sheil.Proofs
 
@@ -26,7 +33,7 @@ theorem scEntry_zero_left (n : ℕ) (H : ℂ[X]) (b : ℕ) : scEntry n H 0 b = s
 theorem scEntry_zero_right (n : ℕ) (H : ℂ[X]) (a : ℕ) : scEntry n H a 0 = scDiff n H a 0 := by
   simp [scEntry, scDiff]
 
-/-- The recurrence of P025_body.tex:250, `K_{ij} - K_{i-1,j-1} = h_i conj(h_j) - conj(h_{n-i}) h_{n-j}`. -/
+/-- The recursion `K_{ij} - K_{i-1,j-1} = h_i conj(h_j) - conj(h_{n-i}) h_{n-j}` in the proof of Lemma 2.2(c). -/
 theorem scEntry_succ (n : ℕ) (H : ℂ[X]) {a b : ℕ} (ha : a < n) (hb : b < n) :
     scEntry n H (a + 1) (b + 1) = scEntry n H a b + scDiff n H (a + 1) (b + 1) := by
   unfold scEntry scDiff
@@ -171,9 +178,9 @@ theorem rhs_eq_range (n : ℕ) (H : ℂ[X]) (hdeg : H.natDegree ≤ n) (z eta : 
   unfold scDiff
   ring
 
-/-! ## Target 1: the multiplied identity, for every `z, η` -/
+/-! ## The multiplied identity, for every `z, η` -/
 
-/-- Lemma 2.2(b), multiplied form (P025_body.tex:203-208): for `deg H ≤ n` and EVERY `z, η ∈ ℂ`,
+/-- Lemma 2.2(b), multiplied form: for `deg H ≤ n` and every `z, η ∈ ℂ`,
 `(1 - z η̄) Σ_{i,j<n} K_{ij} z^i η̄^j = H(z) conj H(η) - H*(z) conj H*(η)`. No hypothesis on the zeros of `H`. -/
 theorem schurCohn_identity (n : ℕ) (H : ℂ[X]) (hdeg : H.natDegree ≤ n) (z eta : ℂ) :
     (1 - z * conj eta) * schurCohnForm n H z eta =
@@ -181,7 +188,7 @@ theorem schurCohn_identity (n : ℕ) (H : ℂ[X]) (hdeg : H.natDegree ≤ n) (z 
   rw [schurCohnForm_eq_range, rhs_eq_range n H hdeg z eta]
   exact core_identity n H z (conj eta)
 
-/-! ## Target 2: uniqueness of the coefficient matrix -/
+/-! ## Uniqueness of the coefficient matrix -/
 
 theorem coeff_finSum (n : ℕ) (c : Fin n → ℂ) (i : Fin n) :
     (∑ j : Fin n, C (c j) * X ^ (j : ℕ)).coeff i = c i := by
@@ -220,8 +227,7 @@ theorem eq_zero_of_eval (n : ℕ) (c : Fin n → ℂ) (h : ∀ u : ℂ, ∑ j : 
     c = 0 :=
   eq_zero_of_mul_eval n 0 c fun z => by rw [mul_zero, sub_zero, one_mul]; exact h z
 
-/-- Uniqueness (row `schurCohn_unique` of Paper/Statements.lean, exact type): any `Fin n` matrix satisfying the
-multiplied identity for all `z, η` is the Schur-Cohn matrix. -/
+/-- Uniqueness: any `Fin n` matrix satisfying the multiplied identity for all `z, η` is the Schur-Cohn matrix. -/
 theorem schurCohn_unique_proved (n : ℕ) (H : ℂ[X]) (hdeg : H.natDegree ≤ n) (K : Matrix (Fin n) (Fin n) ℂ)
     (hK : ∀ z eta : ℂ, (1 - z * conj eta) * (∑ i : Fin n, ∑ j : Fin n, K i j * z ^ (i : ℕ) * conj eta ^ (j : ℕ)) =
       H.eval z * conj (H.eval eta) - (pstar n H).eval z * conj ((pstar n H).eval eta)) :
@@ -252,8 +258,5 @@ theorem schurCohn_unique_proved (n : ℕ) (H : ℂ[X]) (hdeg : H.natDegree ≤ n
     rw [Complex.conj_conj] at hu
     exact hu
   exact sub_eq_zero.mp (congrFun hrowi j)
-
-#print axioms schurCohn_identity
-#print axioms schurCohn_unique_proved
 
 end Sheil.Proofs

@@ -1,9 +1,16 @@
-/- Sheil/Proofs/Ex52.lean — proofs of the row ex_5_2 of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Mathlib
-import Sheil.Defs.Basic
-import Sheil.Defs.Examples
-import Sheil.Proofs.Sec4
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Mathlib
+public import Sheil.Defs.Basic
+public import Sheil.Defs.Examples
+public import Sheil.Proofs.Sec4
+
+/-!
+# Proof of Example 5.2
+-/
+
+@[expose] public section
 
 namespace Sheil
 
@@ -196,7 +203,7 @@ theorem ex52_ball (hPSD : HypPSD) {a : ℝ} (ha : 4 ≤ a) {m : ℕ} (hm : 1 ≤
   rw [ex52_ratio ha hm, hcm, show (1 : ℂ) + 1 = 2 by norm_num] at h
   exact h
 
-/-! ### Row `ex_5_2` -/
+/-! ### Example 5.2 -/
 
 theorem ex_5_2_of (hPSD : HypPSD) (a : ℝ) (ha : 4 ≤ a) (m : ℕ) (hm : 1 ≤ m) :
     (∀ z : ℂ, ∀ θ : ℝ, z ^ m = Complex.exp (θ * Complex.I) →
@@ -216,5 +223,3 @@ theorem ex_5_2_of (hPSD : HypPSD) (a : ℝ) (ha : 4 ≤ a) (m : ℕ) (hm : 1 ≤
     ex52_ball hPSD ha hm, ex52_zero ha hm⟩
 
 end Sheil
-
-#print axioms Sheil.ex_5_2_of

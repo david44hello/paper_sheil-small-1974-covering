@@ -1,7 +1,14 @@
-/- Sheil/Proofs/TrigNote.lean — proofs of the row coef_note_trig of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Proofs.Lemma21
-import Sheil.Proofs.Lemma22
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Proofs.Lemma21
+public import Sheil.Proofs.Lemma22
+
+/-!
+# The trigonometric form of the middle case of Theorem 3.4
+-/
+
+@[expose] public section
 
 namespace Sheil.Proofs
 open Polynomial ComplexConjugate
@@ -230,14 +237,14 @@ lemma trig_mean (P : ℂ[X]) (m : ℕ) (hdeg : P.natDegree ≤ 2 * m) (c : ℂ) 
     exact (by fun_prop : Continuous (fun θ : ℝ =>
       c * P.coeff j * Complex.exp (((j : ℂ) - m) * θ * Complex.I))).intervalIntegrable _ _
 
-/-- P025_body.tex:318-319: "the case `k = n/2` says that the constant term `t_0` of such a `T` satisfies
-`|t_0| ≤ (1/2) max |T|`": for `|c| = 1`, `|a_m| ≤ M(P)/2` iff `|c a_m| ≤ (1/2) sup |T|`. -/
+/-- The case `k = n/2` of Theorem 3.4 says that the constant term `t_0` of `T` satisfies
+`|t_0| ≤ (1/2) max |T|`: for `|c| = 1`, `|a_m| ≤ M(P)/2` iff `|c a_m| ≤ (1/2) sup |T|`. -/
 lemma trig_middle_iff (P : ℂ[X]) (m : ℕ) (c : ℂ) (hc : ‖c‖ = 1) :
     ‖P.coeff m‖ ≤ maxMod P / 2 ↔
       ‖c * P.coeff m‖ ≤ sSup (Set.range (fun θ : ℝ => ‖trigT c m P θ‖)) / 2 := by
   rw [norm_mul, hc, one_mul, trig_sup P m c hc]
 
-/-- Row `coef_note_trig` (N2), the note after Theorem 3.4, P025_body.tex:313-319. -/
+/-- The text after Theorem 3.4 on the trigonometric form. -/
 theorem coef_note_trig_proved (P : ℂ[X]) (m : ℕ) (hm : 1 ≤ m) (hdeg : P.natDegree = 2 * m)
     (hz : ZerosOnCircle P) :
     (∃ lam : ℂ, ‖lam‖ = 1 ∧ pstar (2 * m) P = C lam * P) ∧
@@ -271,7 +278,5 @@ theorem coef_note_trig_proved (P : ℂ[X]) (m : ℕ) (hm : 1 ≤ m) (hdeg : P.na
     trig_top_ne P m hm hdeg c hc, IsAlgClosed.card_roots_eq_natDegree.trans hdeg, trig_zero_iff P m c hc,
     trig_zeros P m hz c hc, trig_period_bij P m hz c hc, trig_sup P m c hc, trig_mean P m hdeg.le c,
     trig_middle_iff P m c hc⟩
-
-#print axioms coef_note_trig_proved
 
 end Sheil.Proofs

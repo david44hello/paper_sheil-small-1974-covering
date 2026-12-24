@@ -1,7 +1,14 @@
-/- Sheil/Proofs/MaxPoint.lean — proofs of the rows prop_3_3, thm_3_1 of Sheil/Paper/Statements.lean.
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
-import Sheil.Proofs.Sec3
-import Sheil.Proofs.Lemma21
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+
+public import Sheil.Proofs.Sec3
+public import Sheil.Proofs.Lemma21
+
+/-!
+# Proof of Proposition 3.3 and Theorem 3.1
+-/
+
+@[expose] public section
 
 namespace Sheil.Proofs
 
